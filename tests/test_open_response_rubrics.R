@@ -2,18 +2,18 @@
 # la qualità semantica degli esempi, ma impedisce che un item perda in silenzio
 # uno dei tre livelli o il rinvio alla sua sezione dettagliata.
 
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 spec <- read_bii_spec(root)
 
 # Stesso criterio di moduli di registrazione e accordo fra correttori.
-source(file.path(root, "R", "items", "load_items.R"), local = TRUE)
+source(file.path(root, "R", "load_items.R"), local = TRUE)
 open_ids <- open_response_subtests(spec)
 
 if (length(open_ids) == 0L) stop("Nessuna rubrica aperta 0/1/2 da verificare.")
 
 # Le rubriche aperte ammettono una query: il modulo deve poterla registrare.
 for (id in open_ids) {
-  form <- utils::read.csv(file.path(root, "materials", "record_forms", paste0(id, "_record_form.csv")), check.names = FALSE)
+  form <- utils::read.csv(file.path(root, "data", "record_forms", paste0(id, "_record_form.csv")), check.names = FALSE)
   if (!"query_used" %in% names(form)) stop(id, ": il modulo di registrazione non ha la colonna query_used.")
 }
 

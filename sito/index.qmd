@@ -1,0 +1,51 @@
+---
+pagetitle: "BII – Batteria d'Intelligenza Inventata"
+image: fig/pagina_manuale.png
+toc: false
+---
+
+```{r}
+#| include: false
+source("_sito.R")
+```
+
+::: {.apertura}
+::: {}
+[BII]{.sigla}
+
+# Batteria d'Intelligenza Inventata {.unnumbered .unlisted}
+
+Una batteria di intelligenza **inventata per la didattica**, completa in ogni parte: quindici subtest, sei indici, un QI totale, per età da 6;0 a 21;11 anni. Serve a imparare come si costruisce, si somministra, si corregge e si interpreta un test.
+
+[Apri il manuale (PDF)](stampa/manuale.pdf){.pulsante .pieno} [Materiali da stampare](materiali.qmd){.pulsante}
+:::
+
+::: {.copertina}
+[![](fig/pagina_manuale.png){fig-alt="Copertina del manuale della BII"}](stampa/manuale.pdf)
+:::
+:::
+
+```{r}
+#| output: asis
+avviso("Da leggere prima di tutto", "Gli item non sono stati provati su persone e le norme sono <strong>simulate al computer</strong>. Nessun punteggio descrive una persona reale. La BII non si usa per diagnosi, certificazioni, selezione o consulenza.")
+```
+
+## Che cosa c'è
+
+```{=html}
+<div class="voci">
+<a class="voce" href="subtest.html"><strong>I quindici subtest</strong>Che cosa misurano, quanto durano, un esempio per ciascuno.</a>
+<a class="voce" href="materiali.html"><strong>Materiali</strong>Libretto, fogli, tasselli, protocollo e griglie, pronti da stampare.</a>
+<a class="voce" href="norme.html"><strong>Punteggi e norme</strong>Dal grezzo al QI, attendibilità e peso di g nei dati simulati.</a>
+<a class="voce" href="studenti.html"><strong>Per gli studenti</strong>Che cosa resta da fare e come si cambia un item.</a>
+</div>
+```
+
+## Come è fatta
+
+La BII segue un modello gerarchico: un fattore generale **g** dominante, sei abilità ampie, quindici prove. Il QI totale si interpreta per primo; gli indici solo con cautela.
+
+```{r}
+#| output: asis
+figura_web(model_svg(), "Il modello della BII: g, sei abilità ampie, quindici subtest.", "Schema gerarchico: g in alto, sei abilità ampie al centro, quindici subtest in basso")
+```

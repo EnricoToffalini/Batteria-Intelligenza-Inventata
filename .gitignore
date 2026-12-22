@@ -3,3 +3,8 @@
 data/collected/*
 !data/collected/.gitkeep
 Rplots.pdf
+manual/_fig*/
+manual/.quarto/
+sito/.quarto/
+sito/fig/
+**/*.quarto_ipynb

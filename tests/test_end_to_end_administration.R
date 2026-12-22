@@ -3,18 +3,18 @@
 # Percorso verificato, uguale per tutte le classi di route:
 #   risposte complete -> route_subtest() -> modulo di registrazione versionato
 #   compilato come farebbe l'esaminatore -> score_subtest_record()
-#   -> file di dati raccolti controllato da R/data/check_responses.R.
+#   -> file di dati raccolti controllato da R/check_responses.R.
 #
 # Nessun ID di subtest e scritto qui: i casi si ricavano da spec e item bank,
 # quindi un nuovo subtest con item bank entra nel test senza modifiche.
 # Le risposte simulate sono un controllo tecnico, non dati normativi.
 
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
-source(file.path(root, "R", "simulation", "simulate_subtest.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
+source(file.path(root, "R", "simulate_subtest.R"), local = TRUE)
 
 # check_responses.R definisce un proprio load_item_bank(): ambiente separato.
 data_checker <- new.env(parent = globalenv())
-sys.source(file.path(root, "R", "data", "check_responses.R"), envir = data_checker)
+sys.source(file.path(root, "R", "check_responses.R"), envir = data_checker)
 
 spec <- bii_spec(root)
 ids <- subtests_with_item_bank(root, spec)
@@ -31,7 +31,7 @@ derived_components <- list(
 
 read_record_form <- function(id) {
   utils::read.csv(
-    file.path(root, "materials", "record_forms", paste0(id, "_record_form.csv")),
+    file.path(root, "data", "record_forms", paste0(id, "_record_form.csv")),
     stringsAsFactors = FALSE, check.names = FALSE, colClasses = "character"
   )
 }
@@ -98,7 +98,7 @@ for (id in ids) {
     lapply(ages, function(a) list(age = a, scores = rep(min(scores), n_items), expect = raw_min))
   )
   set.seed(20260926L)
-  population <- simulate_population(n_simulated, spec$battery)
+  population <- simulate_population(n_simulated, spec$battery, eligible = st$age_eligibility_months)
   complete <- simulate_complete_responses(
     population$latent_ability, as.numeric(context$items$difficulty_target), max(scores)
   )

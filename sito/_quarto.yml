@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: ../docs
+  render: [index.qmd, subtest.qmd, materiali.qmd, norme.qmd, studenti.qmd]
+  resources: [font/OFL.txt]
+
+website:
+  title: "BII"
+  description: "Batteria d'Intelligenza Inventata: una batteria di intelligenza finta, completa e usabile in aula."
+  site-url: https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/
+  favicon: favicon.svg
+  open-graph: true
+  search: {location: navbar, type: overlay}
+  navbar:
+    title: "BII"
+    left:
+      - {href: index.qmd, text: "Inizio"}
+      - {href: subtest.qmd, text: "Subtest"}
+      - {href: materiali.qmd, text: "Materiali"}
+      - {href: norme.qmd, text: "Punteggi e norme"}
+      - {href: studenti.qmd, text: "Per gli studenti"}
+    right:
+      - {href: "https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata", icon: github, aria-label: "Repository su GitHub"}
+  page-footer:
+    left: "BII · Batteria d'Intelligenza Inventata"
+    right: "Uso didattico, non clinico. Norme simulate."
+
+lang: it
+format:
+  html:
+    theme: [cosmo, stile.scss]
+    toc: true
+    toc-title: "In questa pagina"
+    anchor-sections: false
+    smooth-scroll: false
+execute:
+  echo: false
+  warning: false
+  message: false

@@ -1,0 +1,25 @@
+Dati SIMULATI (didattici): non sono evidenze sulla struttura dell'intelligenza.
+
+                             chisq.scaled df.scaled cfi.robust tli.robust
+Un solo fattore                   631.862        54      0.891      0.866
+Sei fattori correlati              28.496        39      1.000      1.003
+Gerarchico (g + sei fattori)       36.148        48      1.000      1.003
+                             rmsea.robust  srmr      bic
+Un solo fattore                     0.075 0.049 111057.4
+Sei fattori correlati               0.000 0.009 110564.7
+Gerarchico (g + sei fattori)        0.000 0.011 110504.3
+
+Saturazioni (Schmid-Leiman):
+ subtest dominio     g dominio_senza_g
+      SP      Gc 0.661           0.383
+      RS      Gc 0.610           0.354
+      MR      Gf 0.694           0.196
+      RR      Gf 0.610           0.173
+      CR     Glr 0.477           0.459
+      DM     Glr 0.335           0.322
+      CL      Gs 0.398           0.601
+      SS      Gs 0.372           0.561
+      MO      Gv 0.542           0.344
+      RP      Gv 0.498           0.317
+      SM     Gwm 0.569           0.445
+      PG     Gwm 0.474           0.371

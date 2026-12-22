@@ -11,7 +11,7 @@ Shiny.
 4. Eseguire:
 
 ```powershell
-Rscript R/data/check_responses.R data/collected/responses.csv
+Rscript R/check_responses.R data/collected/responses.csv
 ```
 
 Il comando non calcola un QI e non modifica file: dice solo se i dati usano
@@ -34,10 +34,12 @@ prima di qualsiasi analisi.
 Il checker rifiuta valori non previsti dalla spec e un protocollo completo non
 correggibile, per esempio un richiamo errato senza successivo riconoscimento.
 
-## Prove a tempo (CL, SS)
+## Prove a tempo e DM (CL, SS, DM)
 
-CL e SS non hanno una riga per item: ogni foglio somministrato produce una sola
-riga di conteggi. Per queste prove usare `timed_records.csv`, una riga per
+CL, SS e DM non hanno una riga per item: ogni prova produce una sola riga di
+conteggi. DM usa `hits` e `false_alarms` come SS, lascia vuote `omissions` e
+`actual_time_minutes`, e riporta in `delay_minutes` il ritardo del
+riconoscimento. Per queste prove usare `timed_records.csv`, una riga per
 persona e prova:
 
 | Colonna | CL | SS |
@@ -45,13 +47,13 @@ persona e prova:
 | `correct`, `errors` | righe corrette e sbagliate | vuote |
 | `hits`, `false_alarms` | vuote | target marcati e distrattori marcati |
 | `omissions` | righe senza risposta | target non marcati |
-| `actual_time_minutes` | tempo effettivo, con il punto decimale (`2.5`) | idem |
+| `actual_time_minutes` | tempo effettivo, con il punto decimale (`1.5`) | idem |
 | `procedure_notes` | interruzioni o anomalie, senza dati identificativi | idem |
 
-Lasciare vuote le colonne dell'altra prova. Poi eseguire:
+Lasciare vuote le colonne delle altre prove. Poi eseguire:
 
 ```powershell
-Rscript R/data/check_timed_records.R data/collected/timed_records.csv
+Rscript R/check_timed_records.R data/collected/timed_records.csv
 ```
 
 Il comando controlla codice, età, colonne, range delle componenti e vincoli
@@ -66,7 +68,7 @@ sole colonne di un modulo di registrazione CL o SS, se contiene una sola prova.
 Quando i controlli passano, i punteggi grezzi si ottengono con:
 
 ```powershell
-Rscript R/data/score_collected.R data/collected/responses.csv --timed=data/collected/timed_records.csv --out=data/collected/raw_scores.csv
+Rscript R/score_collected.R data/collected/responses.csv --timed=data/collected/timed_records.csv --out=data/collected/raw_scores.csv
 ```
 
 `--timed` e `--out` sono facoltativi. Il comando ripete prima i controlli e si
@@ -102,7 +104,7 @@ omissioni valgono 0 per regola e gonfierebbero l'accordo. I nomi dei
 correttori non vanno nel file. Poi eseguire:
 
 ```powershell
-Rscript R/data/check_scorer_agreement.R data/collected/scorer_agreement.csv
+Rscript R/check_scorer_agreement.R data/collected/scorer_agreement.csv
 ```
 
 Il comando controlla il file, poi riporta per subtest e per item l'accordo

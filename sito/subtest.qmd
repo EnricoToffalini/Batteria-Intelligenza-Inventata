@@ -1,0 +1,19 @@
+---
+title: "I quindici subtest"
+subtitle: "Raggruppati per abilità ampia"
+---
+
+```{r}
+#| include: false
+source("_sito.R")
+```
+
+Nove subtest (*core*) formano il QI totale. Tre (di *completamento*) completano gli indici. Tre (*supplementari*) servono solo per un approfondimento qualitativo. Le regole di somministrazione sono nel [manuale](stampa/manuale.pdf).
+
+```{r}
+#| output: asis
+for (d in c("Gc", "Gf", "Gv", "Gwm", "Gs", "Glr")) {
+  cat("\n\n## ", spec$battery$domains[[d]], " (", d, ")\n\n", sep = "")
+  for (id in ids[vapply(ids, function(i) spec$subtests[[i]]$domain == d, TRUE)]) scheda_web(id)
+}
+```

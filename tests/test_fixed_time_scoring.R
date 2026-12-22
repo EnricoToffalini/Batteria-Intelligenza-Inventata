@@ -1,5 +1,5 @@
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
-source(file.path(root, "R", "build", "build_record_forms.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
+source(file.path(root, "R", "build_record_forms.R"), local = TRUE)
 
 expect_error <- function(expr, pattern = NULL) {
   attempt <- try(expr, silent = TRUE)
@@ -86,16 +86,16 @@ stopifnot(
   any(grepl("limite fisso", cl_wrong_time_scored$warnings))
 )
 
-# --- SS: hit - falsi allarmi; planned_minutes non diventa un limite ----------
+# --- SS: hit - falsi allarmi --------------------------------------------------
 
 ss_record <- data.frame(
   subtest = "SS", hits = 70, false_alarms = 10, omissions = 30,
-  actual_time_minutes = 2.5, procedure_notes = "", stringsAsFactors = FALSE
+  actual_time_minutes = 1.5, procedure_notes = "", stringsAsFactors = FALSE
 )
 ss <- score_fixed_time_record("SS", ss_record, root)
 stopifnot(
   ss$raw_score == 60, ss$valid, length(ss$warnings) == 0L,
-  identical(as.numeric(unlist(ss$expected_timing$planned_minutes)), c(2, 3))
+  as.numeric(ss$expected_timing$fixed_minutes) == 1.5
 )
 
 ss_negative <- ss_record
@@ -124,9 +124,17 @@ ss_outside_plan$actual_time_minutes <- 4
 ss_outside_plan_scored <- score_fixed_time_record("SS", ss_outside_plan, root)
 stopifnot(
   ss_outside_plan_scored$raw_score == 60,
-  any(grepl("durata pianificata", ss_outside_plan_scored$warnings)),
-  any(grepl("non dichiara un limite fisso", ss_outside_plan_scored$warnings))
+  any(grepl("limite fisso", ss_outside_plan_scored$warnings))
 )
+
+# --- DM: record aggregato con ritardo al posto della durata ------------------
+
+dm_record <- data.frame(subtest = "DM", hits = 7, false_alarms = 1, delay_minutes = 15, stringsAsFactors = FALSE)
+dm <- score_fixed_time_record("DM", dm_record, root)
+stopifnot(dm$raw_score == 6, length(dm$warnings) == 0L)
+dm_record$delay_minutes <- 25
+stopifnot(length(score_fixed_time_record("DM", dm_record, root)$warnings) == 1L)
+stopifnot(identical(route_subtest("DM", age_months = 120, root = root)$termination, "complete_set"))
 
 # --- moduli aggregati derivati dalla spec ------------------------------------
 

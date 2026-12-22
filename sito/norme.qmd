@@ -1,0 +1,67 @@
+---
+title: "Punteggi e norme"
+subtitle: "Tutti i valori di questa pagina sono simulati"
+---
+
+```{r}
+#| include: false
+source("_sito.R")
+rel <- norm("attendibilita_SIMULATA.csv"); raw <- norm("campione_grezzi_SIMULATO.csv"); sat <- norm("saturazioni_SIMULATE.csv")
+comp <- c(lapply(spec$battery$indices, function(x) unlist(x$modes$complete)), lapply(spec$battery$quotients, function(x) unlist(x$components)))
+```
+
+```{r}
+#| output: asis
+avviso("Che cosa sono questi numeri", paste0(nrow(raw), " persone <strong>simulate</strong> hanno prodotto tutti i valori. Mostrano come si presenterebbe la documentazione di una batteria. Non sono prove di validità della BII."))
+```
+
+## Dal grezzo al QI
+
+1. Si sommano i punti di ogni subtest (**grezzo**).
+2. Il grezzo diventa un **punteggio ponderato** (PP: media 10, deviazione standard 3) con la tabella della fascia d'età.
+3. Si sommano i PP dei subtest previsti e la somma diventa un **punteggio standard** (media 100, deviazione standard 15).
+4. Si riporta sempre anche l'**intervallo di confidenza**.
+
+```{r}
+#| output: asis
+tabella(data.frame(Misura = sub("_", " ", names(comp)), Nome = name_of(names(comp)), Subtest = vapply(comp, paste, "", collapse = " + ")))
+```
+
+Le tabelle complete sono nelle Appendici A e B del [manuale](stampa/manuale.pdf). Gli stessi calcoli si fanno con l'applicazione Shiny, che si apre dal proprio computer dopo aver scaricato il repository:
+
+```powershell
+Rscript -e "shiny::runApp('shiny')"
+```
+
+## I punteggi crescono con l'età
+
+```{r}
+#| output: asis
+figura_web(growth_svg(raw), "Dati simulati. Punteggio grezzo per età, in percentuale del massimo, in un subtest per dominio. Linea: mediana; fascia: 68% centrale delle persone.", "Sei grafici: il punteggio grezzo cresce con l'età, prima in fretta e poi lentamente")
+```
+
+## Quanto pesa g
+
+Nel QI totale g spiega circa il `r round(100 * rel$varianza_g[rel$misura == "QI_totale"])`% della varianza. In quasi tutti gli indici, tolto g, resta poco di specifico: per questo si interpretano con cautela.
+
+```{r}
+#| output: asis
+figura_web(share_svg(rel), "Dati simulati. Da che cosa dipende la varianza di ogni punteggio.", "Barre: quota di varianza dovuta a g, al solo dominio e a parte specifica ed errore, per ogni indice e QI")
+```
+
+## Attendibilità
+
+```{r}
+#| output: asis
+d <- data.frame(ifelse(rel$tipo == "indice", sub("_", " ", rel$misura), paste0(name_of(rel$misura), " (", rel$misura, ")")), num2(rel$attendibilita), num2(rel$stabilita_1_mese), formatC(rel$SEM, format = "f", digits = 1, decimal.mark = ","))
+names(d) <- c("Misura", "Attendibilità", "Stabilità a un mese", "Errore standard di misura")
+tabella(d, c("l", "c", "c", "c"))
+```
+
+## File dei dati simulati
+
+```{r}
+#| output: asis
+f <- c("norme_subtest_SIMULATE.csv" = "Dal grezzo al punteggio ponderato, per fascia d'età", "norme_indici_SIMULATE.csv" = "Dalla somma dei PP agli indici e ai QI", "attendibilita_SIMULATA.csv" = "Attendibilità, stabilità, quota di varianza dovuta a g", "saturazioni_SIMULATE.csv" = "Saturazioni dei subtest in g e nel dominio", "differenze_indici_SIMULATE.csv" = "Differenze fra indici affidabili e rare", "campione_grezzi_SIMULATO.csv" = "Punteggi grezzi del campione", "campione_punteggi_SIMULATO.csv" = "Punteggi ponderati e standard del campione")
+tabella(data.frame(File = paste0("[", names(f), "](", GITHUB, "norms_BII/", names(f), ")"), Contenuto = unname(f)))
+```

@@ -1,4 +1,4 @@
-source(file.path(root, "R", "data", "check_scorer_agreement.R"), local = TRUE)
+source(file.path(root, "R", "check_scorer_agreement.R"), local = TRUE)
 
 expect_error <- function(expr, pattern) {
   attempt <- try(expr, silent = TRUE)

@@ -10,10 +10,15 @@ construct: "Analisi e sintesi visiva di figure mediante tasselli bicolore."
 item_ordering: increasing_difficulty
 n_scored_items: 16
 n_practice_items: 0
+item_bank:
+  path: items/source/MO.csv
+  status: complete_draft
+  n_scored_items_current: 16
 scoring: {type: polytomous, item_scores: [0, 1, 2], raw_min: 0, raw_max: 32, full_credit_for_below_basal: 2}
 timing:
   planned_minutes: [10, 12]
-  item_limit: soft_unspecified
+  # Limite morbido: scaduto il tempo si invita a concludere, senza togliere punti.
+  item_soft_limit_seconds: {tiles_2x2: 60, tiles_3x3: 120, tiles_4x4: 180}
 administration:
   route_type: adaptive_items
   start_points:

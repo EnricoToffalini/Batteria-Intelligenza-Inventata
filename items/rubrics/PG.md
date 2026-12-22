@@ -127,7 +127,7 @@ perché non si possano ricordare come figura invece che come serie di posizioni.
 
 `tests/test_pg_scoring.R` verifica questi vincoli **sul CSV**, non sull'output
 del generatore: una sequenza sostituita a mano resta quindi sotto controllo.
-`R/build/build_pg_items.R` documenta come sono state prodotte le prime.
+`R/build_pg_items.R` documenta come sono state prodotte le prime.
 
 ## Limiti dichiarati
 

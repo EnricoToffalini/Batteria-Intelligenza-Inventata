@@ -1,7 +1,7 @@
-source(file.path(root, "R", "data", "score_collected.R"), local = TRUE)
+source(file.path(root, "R", "score_collected.R"), local = TRUE)
 
 loader <- new.env(parent = globalenv())
-sys.source(file.path(root, "R", "items", "load_items.R"), envir = loader)
+sys.source(file.path(root, "R", "load_items.R"), envir = loader)
 sp_items <- loader$load_item_bank("SP", root)$items$item_id
 
 template <- utils::read.csv(file.path(root, "data", "templates", "responses.csv"), check.names = FALSE)

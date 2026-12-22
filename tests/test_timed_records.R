@@ -1,4 +1,4 @@
-source(file.path(root, "R", "data", "check_timed_records.R"), local = TRUE)
+source(file.path(root, "R", "check_timed_records.R"), local = TRUE)
 
 expect_error <- function(expr, pattern = NULL) {
   attempt <- try(expr, silent = TRUE)
@@ -27,13 +27,13 @@ stopifnot(
   nrow(check_timed_record_file(template_path, root = root)) == 0L
 )
 # Ogni prova fixed_time della spec, e soltanto quelle, e coperta dal modello.
-stopifnot(identical(timed_subtest_ids(spec), c("CL", "SS")))
+stopifnot(setequal(timed_subtest_ids(spec), c("CL", "SS", "DM")))
 
 # Un record compilato con le stesse colonne del modulo di registrazione di un
 # solo subtest e accettato: non servono le colonne dell'altra prova.
 for (id in timed_subtest_ids(spec)) {
   form <- utils::read.csv(
-    file.path(root, "materials", "record_forms", paste0(id, "_record_form.csv")),
+    file.path(root, "data", "record_forms", paste0(id, "_record_form.csv")),
     stringsAsFactors = FALSE, check.names = FALSE
   )
   stopifnot(all(names(form) %in% timed_record_columns(spec)))
@@ -50,7 +50,7 @@ valid <- data.frame(
   omissions = c(15, 30, 0, 0),
   hits = c(NA, 70, NA, 100),
   false_alarms = c(NA, 10, NA, 0),
-  actual_time_minutes = c(2, 2.5, NA, 4),
+  actual_time_minutes = c(2, 1.5, NA, 4),
   procedure_notes = c("", "", "cronometro non registrato", ""),
   stringsAsFactors = FALSE
 )
@@ -59,7 +59,7 @@ stopifnot(
   identical(checked$raw_score, c(75, 60, 100, 100)),
   identical(nzchar(checked$warnings), c(FALSE, FALSE, TRUE, TRUE)),
   grepl("non registrato", checked$warnings[3]),
-  grepl("durata pianificata", checked$warnings[4])
+  grepl("limite fisso", checked$warnings[4])
 )
 
 # Formato di un modulo di registrazione di un solo subtest.
@@ -147,7 +147,7 @@ check_invalid(valid[names(valid) != "false_alarms"], "Colonne mancanti: false_al
 # --- la spec rifiuta vincoli malformati --------------------------------------
 
 spec_env <- new.env(parent = baseenv())
-sys.source(file.path(root, "R", "spec", "load_spec.R"), envir = spec_env)
+sys.source(file.path(root, "R", "load_spec.R"), envir = spec_env)
 mutated <- spec
 mutated$subtests$SS$scoring$constraints[[1]]$max_from <- "stimulus_count"
 expect_error(spec_env$validate_bii_spec(mutated), "max_from non supportato")

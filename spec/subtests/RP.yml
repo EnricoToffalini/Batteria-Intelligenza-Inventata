@@ -10,6 +10,10 @@ construct: "Rotazione mentale, costanza di forma e coerenza prospettica."
 item_ordering: increasing_difficulty
 n_scored_items: 20
 n_practice_items: 2
+item_bank:
+  path: items/source/RP.csv
+  status: complete_draft
+  n_scored_items_current: 20
 scoring: {type: dichotomous, item_scores: [0, 1], raw_min: 0, raw_max: 20, full_credit_for_below_basal: 1}
 timing: {planned_minutes: [8, 10]}
 administration:

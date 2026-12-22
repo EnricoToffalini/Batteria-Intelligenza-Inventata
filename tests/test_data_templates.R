@@ -1,4 +1,4 @@
-source(file.path(root, "R", "data", "check_responses.R"), local = TRUE)
+source(file.path(root, "R", "check_responses.R"), local = TRUE)
 
 participants <- utils::read.csv(file.path(root, "data", "templates", "participants.csv"), stringsAsFactors = FALSE, check.names = FALSE)
 responses_path <- file.path(root, "data", "templates", "responses.csv")
@@ -29,7 +29,7 @@ stopifnot(inherits(try(check_response_file(wrong_path, root = root), silent = TR
 # Un protocollo CR completo conserva le componenti osservate e viene passato
 # allo scorer reale. Non serve ricostruire item_score a mano.
 cr_form <- utils::read.csv(
-  file.path(root, "materials", "record_forms", "CR_record_form.csv"),
+  file.path(root, "data", "record_forms", "CR_record_form.csv"),
   stringsAsFactors = FALSE, check.names = FALSE, na.strings = c("", "NA")
 )
 cr_record <- data.frame(

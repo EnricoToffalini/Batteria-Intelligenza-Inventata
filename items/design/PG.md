@@ -37,7 +37,7 @@ corrisponde più al carico di memoria. I filtri applicati:
 
 I vincoli sono verificati da `tests/test_pg_scoring.R` **sul CSV**, non
 sull'output del generatore: una sequenza sostituita a mano resta sotto controllo.
-`R/build/build_pg_items.R` con seed fisso documenta come sono nate le prime.
+`R/build_pg_items.R` con seed fisso documenta come sono nate le prime.
 
 ## Due item di prova aggiunti alla spec
 

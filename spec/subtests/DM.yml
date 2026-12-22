@@ -12,6 +12,9 @@ n_scored_items: 8
 n_practice_items: 0
 n_targets: 8
 n_distractors: 8
+stimulus_source:
+  path: items/source/DM.csv
+  status: complete_draft
 scoring:
   type: derived_from_response_components
   raw_min: 0
@@ -21,6 +24,7 @@ scoring:
     hits: {min: 0, max: 8}
     false_alarms: {min: 0, max: 8}
 timing:
+  study_minutes: [1, 2]
   study_presentations: 2
   study_seconds_per_presentation: 35
   between_presentations_pause_seconds: 5

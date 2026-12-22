@@ -1,0 +1,198 @@
+[
+  {
+    "objectID": "studenti.html",
+    "href": "studenti.html",
+    "title": "Per gli studenti",
+    "section": "",
+    "text": "La batteria è completa in ogni parte, ma è una bozza plausibile: nessuno l’ha ancora provata. I lavori qui sotto sono indipendenti, salvo dove indicato, e ognuno può essere affidato a un piccolo gruppo.\nPrima di somministrare la BII a qualcuno, anche a scopo di prova, servono l’accordo del docente e, per una raccolta dati, consenso e autorizzazione etica. Per i minorenni serve il consenso dei genitori."
+  },
+  {
+    "objectID": "studenti.html#a.-revisione-a-tavolino",
+    "href": "studenti.html#a.-revisione-a-tavolino",
+    "title": "Per gli studenti",
+    "section": "A. Revisione a tavolino",
+    "text": "A. Revisione a tavolino\n\n\n\n\n\n\n\nLavoro\nChe cosa produrre\n\n\n\n\nA1. Risolvere gli item senza guardare la chiave (MR, RP, RR, RS)\nElenco degli item in cui due risposte sembrano difendibili\n\n\nA2. Leggere le rubriche (SP, CS, QS)\nRisposte plausibili che la rubrica non sa classificare\n\n\nA3. Controllare la stampa (tutto stampa/)\nFoto o note su scala, leggibilità, solidi di RP, righe di CL\n\n\nA4. Contenuti sensibili o svantaggiosi\nItem che dipendono da scuola, lingua o esperienze particolari"
+  },
+  {
+    "objectID": "studenti.html#b.-prova-con-poche-persone-510-adulti",
+    "href": "studenti.html#b.-prova-con-poche-persone-510-adulti",
+    "title": "Per gli studenti",
+    "section": "B. Prova con poche persone (5–10 adulti)",
+    "text": "B. Prova con poche persone (5–10 adulti)\n\n\n\n\n\n\n\nLavoro\nChe cosa produrre\n\n\n\n\nB1. Somministrare un QI rapido e pensare ad alta voce\nConsegne non capite, strategie inattese\n\n\nB2. Cronometrare (MO, MP, CL, SS)\nTempi reali contro tempi previsti; quanti finiscono CL e SS\n\n\nB3. Doppia correzione (SP, CS, QS, MO, MP)\nAccordo fra due correttori con R/check_scorer_agreement.R (SP, CS, QS)"
+  },
+  {
+    "objectID": "studenti.html#c.-pilot-circa-100200-persone-dopo-a-e-b",
+    "href": "studenti.html#c.-pilot-circa-100200-persone-dopo-a-e-b",
+    "title": "Per gli studenti",
+    "section": "C. Pilot (circa 100–200 persone, dopo A e B)",
+    "text": "C. Pilot (circa 100–200 persone, dopo A e B)\n\n\n\n\n\n\n\nLavoro\nChe cosa produrre\n\n\n\n\nC1. Raccolta dati con i modelli in data/templates/\nFile controllati con gli script in R/\n\n\nC2. Analisi degli item\nDifficoltà, correlazione item-totale, scelta dei distrattori\n\n\nC3. Riordino e sostituzione degli item che non funzionano\nCSV aggiornati e motivazione\n\n\nC4. Struttura: correlazioni, fattore generale, attendibilità\nConfronto con norms_BII/attendibilita_SIMULATA.csv\n\n\n\nPer l’analisi degli item conviene somministrare tutti gli item, senza regole di partenza e interruzione: altrimenti mancano dati proprio dove servono."
+  },
+  {
+    "objectID": "studenti.html#d.-simulazione-e-norme",
+    "href": "studenti.html#d.-simulazione-e-norme",
+    "title": "Per gli studenti",
+    "section": "D. Simulazione e norme",
+    "text": "D. Simulazione e norme\n\n\n\n\n\n\n\nLavoro\nChe cosa produrre\n\n\n\n\nD1. Cambiare le ipotesi in R/1_simula_campione.R\nChe cosa succede a ωh e agli indici se g pesa meno\n\n\nD2. Dimensione del campione\nQuanto oscillano le norme con 2, 5 o 10 persone per mese\n\n\nD3. Norme da dati veri\nStessi script 2 e 3, con un campione reale in un file separato\n\n\n\nI dati veri non si mescolano mai con quelli simulati, e i file che ne derivano hanno un nome che lo dice. Avere dati veri non basta per parlare di norme valide: contano anche numerosità e rappresentatività del campione."
+  },
+  {
+    "objectID": "studenti.html#regole-pratiche",
+    "href": "studenti.html#regole-pratiche",
+    "title": "Per gli studenti",
+    "section": "Regole pratiche",
+    "text": "Regole pratiche\n\nSi cambia un subtest per volta, poi rebuild_all.R e run_all.R.\nNon si copiano item da test pubblicati, nemmeno modificati.\nNessun nome, email o dato identificativo nel repository.\nOgni cambiamento di item, punteggi o regole si annota in CHANGELOG.md.\nI punti dubbi già noti sono in fondo a ogni items/design/&lt;ID&gt;.md."
+  },
+  {
+    "objectID": "studenti.html#come-si-cambia-un-item",
+    "href": "studenti.html#come-si-cambia-un-item",
+    "title": "Per gli studenti",
+    "section": "Come si cambia un item",
+    "text": "Come si cambia un item\n\nSi scarica il repository e si aprono i file con R o RStudio.\nSi modifica la riga dell’item in items/source/&lt;ID&gt;.csv e, se serve, la rubrica in items/rubrics/.\nSi rigenera tutto e si controlla:\n\nRscript R/rebuild_all.R\nRscript tests/run_all.R\nAnche le figure sono scritte nei CSV, con codici brevi: cerchio.n.s è un cerchio nero piccolo. La spiegazione completa è in ITEM_SCHEMA.md."
+  },
+  {
+    "objectID": "materiali.html",
+    "href": "materiali.html",
+    "title": "Materiali",
+    "section": "",
+    "text": "Si stampa senza adattamento alla pagina: nel foglio dei tasselli una linea di 50 mm permette di controllare la scala. Servono anche un cronometro, due matite, una penna, una gomma e fogli bianchi."
+  },
+  {
+    "objectID": "materiali.html#per-la-somministrazione",
+    "href": "materiali.html#per-la-somministrazione",
+    "title": "Materiali",
+    "section": "Per la somministrazione",
+    "text": "Per la somministrazione\nManualeTeoria, istruzioni, norme simulate e criteri di correzione.Una copia\nProtocollo di registrazionePer registrare le risposte e calcolare i punteggi.Una per persona\nLibretto degli stimoliMR, RR, MO, RP, DM e PG, più la figura di prova di SP.Una copia, riutilizzabile\nTasselli di MO48 tasselli da incollare su cartoncino e ritagliare.Un kit, riutilizzabile\nFoglio CLConfronti Lampo, prova a tempo.Una per persona\nFoglio SSScansione Selettiva, prova a tempo.Una per persona\nFogli MPMappe da risolvere a matita.Una per persona\nFoglio F15-VCompito riempitivo per l'intervallo di CR.Una per persona, se serve"
+  },
+  {
+    "objectID": "materiali.html#solo-per-lesaminatore",
+    "href": "materiali.html#solo-per-lesaminatore",
+    "title": "Materiali",
+    "section": "Solo per l’esaminatore",
+    "text": "Solo per l’esaminatore\nGriglie di correzioneSoluzioni di SS, MP e DM.Una copia\nGriglia di correzione CLSoluzioni di Confronti Lampo.Una copia"
+  },
+  {
+    "objectID": "materiali.html#la-postazione",
+    "href": "materiali.html#la-postazione",
+    "title": "Materiali",
+    "section": "La postazione",
+    "text": "La postazione\nLa postazione vista dall'alto. L'esaminatore siede di fronte alla persona e tiene dalla propria parte protocollo e cronometro."
+  },
+  {
+    "objectID": "materiali.html#per-chi-registra-i-dati-al-computer",
+    "href": "materiali.html#per-chi-registra-i-dati-al-computer",
+    "title": "Materiali",
+    "section": "Per chi registra i dati al computer",
+    "text": "Per chi registra i dati al computer\nI moduli CSV hanno una riga per item. Per una raccolta con più persone ci sono i modelli comuni e le istruzioni. Si usa sempre un codice, mai il nome."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Batteria d’Intelligenza Inventata",
+    "section": "",
+    "text": "BII\n\n\nUna batteria di intelligenza inventata per la didattica, completa in ogni parte: quindici subtest, sei indici, un QI totale, per età da 6;0 a 21;11 anni. Serve a imparare come si costruisce, si somministra, si corregge e si interpreta un test.\nApri il manuale (PDF) Materiali da stampare"
+  },
+  {
+    "objectID": "index.html#che-cosa-cè",
+    "href": "index.html#che-cosa-cè",
+    "title": "Batteria d’Intelligenza Inventata",
+    "section": "Che cosa c’è",
+    "text": "Che cosa c’è\n\nI quindici subtestChe cosa misurano, quanto durano, un esempio per ciascuno.\nMaterialiLibretto, fogli, tasselli, protocollo e griglie, pronti da stampare.\nPunteggi e normeDal grezzo al QI, attendibilità e peso di g nei dati simulati.\nPer gli studentiChe cosa resta da fare e come si cambia un item."
+  },
+  {
+    "objectID": "index.html#come-è-fatta",
+    "href": "index.html#come-è-fatta",
+    "title": "Batteria d’Intelligenza Inventata",
+    "section": "Come è fatta",
+    "text": "Come è fatta\nLa BII segue un modello gerarchico: un fattore generale g dominante, sei abilità ampie, quindici prove. Il QI totale si interpreta per primo; gli indici solo con cautela.\nIl modello della BII: g, sei abilità ampie, quindici subtest."
+  },
+  {
+    "objectID": "subtest.html",
+    "href": "subtest.html",
+    "title": "I quindici subtest",
+    "section": "",
+    "text": "Nove subtest (core) formano il QI totale. Tre (di completamento) completano gli indici. Tre (supplementari) servono solo per un approfondimento qualitativo. Le regole di somministrazione sono nel manuale."
+  },
+  {
+    "objectID": "subtest.html#intelligenza-cristallizzata-gc",
+    "href": "subtest.html#intelligenza-cristallizzata-gc",
+    "title": "I quindici subtest",
+    "section": "Intelligenza Cristallizzata (Gc)",
+    "text": "Intelligenza Cristallizzata (Gc)\n\nSP – Significato delle Parole\nMisuraConoscenza lessicale e definizione semanticamente generalizzabile.RuolocoreGrezzo0–36Durata8–12 minutiFontiitem · correzione · progetto«Che cosa significa finestra?»Esempio: item di prova\n\n\nRS – Relazioni Semantiche\nMisuraRagionamento semantico tramite analogie, categorie, funzioni e opposizioni.RuolocoreGrezzo0–24Durata8–10 minutiFontiitem · correzione · progetto«Scarpa sta a piede come guanto sta a…»mano · testa · gamba · colloEsempio: item di prova\n\n\nCS – Conoscenza Sociale\nMisuraRagionamento pragmatico su situazioni quotidiane standardizzate.RuolosupplementareGrezzo0–20Durata8–10 minutiFontiitem · correzione · progetto«Perché quando fa freddo ci si mette il cappotto?»Esempio: item di prova"
+  },
+  {
+    "objectID": "subtest.html#intelligenza-fluida-gf",
+    "href": "subtest.html#intelligenza-fluida-gf",
+    "title": "I quindici subtest",
+    "section": "Intelligenza Fluida (Gf)",
+    "text": "Intelligenza Fluida (Gf)\n\nMR – Matrici di Regole\nMisuraRagionamento induttivo non verbale su regole implicite.RuolocoreGrezzo0–24Durata8–12 minutiFontiitem · correzione · progettoEsempio: item di prova\n\n\nRR – Ragionamento per Regole\nMisuraApplicazione di regole esplicite e integrazione di vincoli.RuolocoreGrezzo0–20Durata8–10 minutiFontiitem · correzione · progettoEsempio: item di prova\n\n\nQS – Quantità e Strategie\nMisuraRagionamento quantitativo applicato, stima e trasformazioni semplici.RuolosupplementareGrezzo0–24Durata10–12 minutiFontiitem · correzione · progetto«Hai 3 figurine. Ne compri 2 e poi ne regali 1. Quante figurine hai adesso?»Esempio: item di prova"
+  },
+  {
+    "objectID": "subtest.html#abilità-visuo-spaziali-gv",
+    "href": "subtest.html#abilità-visuo-spaziali-gv",
+    "title": "I quindici subtest",
+    "section": "Abilità Visuo-Spaziali (Gv)",
+    "text": "Abilità Visuo-Spaziali (Gv)\n\nMO – Mosaici\nMisuraAnalisi e sintesi visiva di figure mediante tasselli bicolore.RuolocoreGrezzo0–32Durata10–12 minutiFontiitem · correzione · progettoEsempio illustrativo\n\n\nRP – Rotazioni e Prospettive\nMisuraRotazione mentale, costanza di forma e coerenza prospettica.RuolocoreGrezzo0–20Durata8–10 minutiFontiitem · correzione · progettoEsempio: item di prova\n\n\nMP – Mappe e Percorsi\nMisuraPianificazione di percorsi spaziali nel rispetto di vincoli.RuolosupplementareGrezzo0–20Durata8–10 minutiFontiitem · correzione · progettoEsempio: item di prova"
+  },
+  {
+    "objectID": "subtest.html#memoria-di-lavoro-gwm",
+    "href": "subtest.html#memoria-di-lavoro-gwm",
+    "title": "I quindici subtest",
+    "section": "Memoria di Lavoro (Gwm)",
+    "text": "Memoria di Lavoro (Gwm)\n\nSM – Sequenze e Manipolazione\nMisuraMantenimento, manipolazione e updating di sequenze.RuolocoreGrezzo0–36Durata10–12 minutiFontiitem · correzione · progetto1 – 9 → 9 – 1(a ritroso)Esempio: item di prova\n\n\nPG – Posizioni su Griglia\nMisuraMemoria di lavoro visuo-spaziale per sequenze di posizioni.RuolocompletamentoGrezzo0–16Durata6–8 minutiFontiitem · correzione · progettoEsempio illustrativo"
+  },
+  {
+    "objectID": "subtest.html#velocità-di-elaborazione-gs",
+    "href": "subtest.html#velocità-di-elaborazione-gs",
+    "title": "I quindici subtest",
+    "section": "Velocità di Elaborazione (Gs)",
+    "text": "Velocità di Elaborazione (Gs)\n\nCL – Confronti Lampo\nMisuraConfronto percettivo rapido di stringhe di simboli.RuolocoreGrezzo0–100Durata2 minuti, tempo fissoFontiitem · correzione · progettoEsempio: item di prova\n\n\nSS – Scansione Selettiva\nMisuraRicerca visiva selettiva rapida con regola stabile.RuolocompletamentoGrezzo0–100Durata1,5 minuti, tempo fissoFontiitem · correzione · progettoEsempio: item di prova"
+  },
+  {
+    "objectID": "subtest.html#apprendimento-e-recupero-glr",
+    "href": "subtest.html#apprendimento-e-recupero-glr",
+    "title": "I quindici subtest",
+    "section": "Apprendimento e Recupero (Glr)",
+    "text": "Apprendimento e Recupero (Glr)\n\nCR – Coppie da Ricordare\nMisuraApprendimento associativo e recupero differito di coppie verbali.RuolocoreGrezzo0–28Duratastudio 1, intervallo 15, recupero 3–4 minutiFontiitem · correzione · progettotreno … fogliapoi, dopo 15 minuti:treno … ?Esempio illustrativo\n\n\nDM – Disegni in Memoria\nMisuraApprendimento visivo non verbale e riconoscimento differito.RuolocompletamentoGrezzo0–8Duratastudio 1–2, intervallo 15, recupero 3–4 minutiFontiitem · correzione · progettoEsempio illustrativo"
+  },
+  {
+    "objectID": "norme.html",
+    "href": "norme.html",
+    "title": "Punteggi e norme",
+    "section": "",
+    "text": "Che cosa sono questi numeri1920 persone simulate hanno prodotto tutti i valori. Mostrano come si presenterebbe la documentazione di una batteria. Non sono prove di validità della BII."
+  },
+  {
+    "objectID": "norme.html#dal-grezzo-al-qi",
+    "href": "norme.html#dal-grezzo-al-qi",
+    "title": "Punteggi e norme",
+    "section": "Dal grezzo al QI",
+    "text": "Dal grezzo al QI\n\nSi sommano i punti di ogni subtest (grezzo).\nIl grezzo diventa un punteggio ponderato (PP: media 10, deviazione standard 3) con la tabella della fascia d’età.\nSi sommano i PP dei subtest previsti e la somma diventa un punteggio standard (media 100, deviazione standard 15).\nSi riporta sempre anche l’intervallo di confidenza.\n\n\n\n\n\n\n\n\n\n\nMisura\nNome\nSubtest\n\n\n\n\nqIC\nQuoziente di Intelligenza Cristallizzata\nSP + RS\n\n\nqIF\nQuoziente di Intelligenza Fluida\nMR + RR\n\n\nqVS\nQuoziente Visuo-Spaziale\nMO + RP\n\n\nqML\nQuoziente di Memoria di Lavoro\nSM + PG\n\n\nqVE\nQuoziente di Velocità di Elaborazione\nCL + SS\n\n\nqAR\nQuoziente di Apprendimento e Recupero\nCR + DM\n\n\nQI rapido\nQI rapido\nSP + RS + MR + RR\n\n\nQI totale\nQI totale\nSP + RS + MR + RR + MO + RP + SM + CL + CR\n\n\n\n\nLe tabelle complete sono nelle Appendici A e B del manuale. Gli stessi calcoli si fanno con l’applicazione Shiny, che si apre dal proprio computer dopo aver scaricato il repository:\nRscript -e \"shiny::runApp('shiny')\""
+  },
+  {
+    "objectID": "norme.html#i-punteggi-crescono-con-letà",
+    "href": "norme.html#i-punteggi-crescono-con-letà",
+    "title": "Punteggi e norme",
+    "section": "I punteggi crescono con l’età",
+    "text": "I punteggi crescono con l’età\nDati simulati. Punteggio grezzo per età, in percentuale del massimo, in un subtest per dominio. Linea: mediana; fascia: 68% centrale delle persone."
+  },
+  {
+    "objectID": "norme.html#quanto-pesa-g",
+    "href": "norme.html#quanto-pesa-g",
+    "title": "Punteggi e norme",
+    "section": "Quanto pesa g",
+    "text": "Quanto pesa g\nNel QI totale g spiega circa il 79% della varianza. In quasi tutti gli indici, tolto g, resta poco di specifico: per questo si interpretano con cautela.\nDati simulati. Da che cosa dipende la varianza di ogni punteggio."
+  },
+  {
+    "objectID": "norme.html#attendibilità",
+    "href": "norme.html#attendibilità",
+    "title": "Punteggi e norme",
+    "section": "Attendibilità",
+    "text": "Attendibilità\n\n\n\n\n\n\n\n\n\n\nMisura\nAttendibilità\nStabilità a un mese\nErrore standard di misura\n\n\n\n\nSignificato delle Parole (SP)\n0,84\n0,81\n1,2\n\n\nRelazioni Semantiche (RS)\n0,73\n0,70\n1,6\n\n\nConoscenza Sociale (CS)\n0,76\n0,71\n1,5\n\n\nMatrici di Regole (MR)\n0,75\n0,71\n1,5\n\n\nRagionamento per Regole (RR)\n0,70\n0,66\n1,7\n\n\nQuantità e Strategie (QS)\n0,78\n0,74\n1,4\n\n\nMosaici (MO)\n0,82\n0,75\n1,3\n\n\nRotazioni e Prospettive (RP)\n0,70\n0,68\n1,6\n\n\nMappe e Percorsi (MP)\n0,79\n0,73\n1,4\n\n\nSequenze e Manipolazione (SM)\n0,86\n0,81\n1,1\n\n\nPosizioni su Griglia (PG)\n0,75\n0,71\n1,5\n\n\nConfronti Lampo (CL)\n0,90\n0,86\n0,9\n\n\nScansione Selettiva (SS)\n0,86\n0,82\n1,1\n\n\nCoppie da Ricordare (CR)\n0,85\n0,80\n1,2\n\n\nDisegni in Memoria (DM)\n0,49\n0,47\n2,1\n\n\nqIC\n0,86\n0,82\n5,7\n\n\nqIF\n0,81\n0,77\n6,5\n\n\nqVS\n0,83\n0,78\n6,2\n\n\nqML\n0,87\n0,82\n5,4\n\n\nqVE\n0,92\n0,87\n4,2\n\n\nqAR\n0,76\n0,71\n7,4\n\n\nQI rapido\n0,89\n0,85\n4,9\n\n\nQI totale\n0,94\n0,89\n3,6"
+  },
+  {
+    "objectID": "norme.html#file-dei-dati-simulati",
+    "href": "norme.html#file-dei-dati-simulati",
+    "title": "Punteggi e norme",
+    "section": "File dei dati simulati",
+    "text": "File dei dati simulati\n\n\n\n\nFile\nContenuto\n\n\n\n\nnorme_subtest_SIMULATE.csv\nDal grezzo al punteggio ponderato, per fascia d’età\n\n\nnorme_indici_SIMULATE.csv\nDalla somma dei PP agli indici e ai QI\n\n\nattendibilita_SIMULATA.csv\nAttendibilità, stabilità, quota di varianza dovuta a g\n\n\nsaturazioni_SIMULATE.csv\nSaturazioni dei subtest in g e nel dominio\n\n\ndifferenze_indici_SIMULATE.csv\nDifferenze fra indici affidabili e rare\n\n\ncampione_grezzi_SIMULATO.csv\nPunteggi grezzi del campione\n\n\ncampione_punteggi_SIMULATO.csv\nPunteggi ponderati e standard del campione"
+  }
+]

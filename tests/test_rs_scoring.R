@@ -1,4 +1,4 @@
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
 
 rs <- load_item_bank("RS", root)
 items <- rs$items
@@ -76,7 +76,7 @@ stopifnot(
 # --- modulo di registrazione --------------------------------------------------
 
 form <- utils::read.csv(
-  file.path(root, "materials", "record_forms", "RS_record_form.csv"),
+  file.path(root, "data", "record_forms", "RS_record_form.csv"),
   stringsAsFactors = FALSE, check.names = FALSE
 )
 form_scored <- form[form$item_type == "scored", ]

@@ -25,12 +25,12 @@ base di dati documentati: non implica norme empiriche o validità clinica.
 ## Colonne per gli item a scelta multipla
 
 Sono obbligatorie quando il `response_format` del subtest contiene
-`multiple_choice` (oggi RS). I test le verificano.
+`multiple_choice` (RS, RR, MR, RP). I test le verificano.
 
 | Colonna | Significato |
 |---|---|
-| `option_a` … `option_d` | Le quattro alternative, tutte compilate e diverse fra loro |
-| `correct_answer` | La lettera dell'alternativa corretta: `A`, `B`, `C` o `D` |
+| `option_a` … `option_d` | Le alternative, tutte compilate e diverse fra loro (MR ne ha cinque, fino a `option_e`) |
+| `correct_answer` | La lettera dell'alternativa corretta: `A`, `B`, `C`, `D` (o `E`) |
 | `distractor_rationale` | Perché ogni distrattore è un errore plausibile |
 
 `scoring_key` deve riportare il **testo** dell'alternativa indicata da
@@ -42,15 +42,45 @@ Un distrattore non è un riempitivo. Deve corrispondere a un errore che qualcuno
 può davvero fare: campo semantico corretto ma relazione sbagliata, stadio
 sbagliato di una trasformazione, quasi sinonimo del termine di partenza.
 
-## Colonne ancora da definire
+## Come sono scritte le figure
 
-Asset visivi, tempi per item e note per l'esaminatore saranno aggiunti quando
-esisterà il primo subtest che ne ha bisogno. Nessun subtest visivo, a tempo o
-di memoria ha ancora un item bank.
+Le figure sono codici di testo, disegnati da `R/draw.R`. Un codice
+sbagliato produce un errore, non una figura vuota.
+
+**MR e DM.** Un elemento è `forma.opzioni`; più elementi si uniscono con `+`.
+
+| Parte | Valori |
+|---|---|
+| forma | `cerchio` `quadrato` `triangolo` `rombo` `pentagono` `esagono` `stella` `croce` `semicerchio` `rettangolo` |
+| riempimento | `v` vuoto, `g` grigio, `n` nero |
+| grandezza | `s` piccola, `m` media, `l` grande |
+| quantità | `x2` … `x6` |
+| posizione | `p1` … `p9`, come i tasti di un telefono (1 in alto a sinistra) |
+| punti | `punti.159` = punti neri in 1, 5 e 9 |
+| tratti | `tratti.hvda`: orizzontale, verticale, diagonale \, diagonale /; `t b l r` = lati |
+| linea | `linea.1478` = linea che unisce quelle posizioni |
+
+Esempio: `esagono.v.l+triangolo.n.s` è un triangolo nero piccolo in un esagono
+vuoto grande. In MR la colonna `stimulus` contiene la matrice: `|` separa le
+celle, `/` le righe, `?` è la casella da trovare.
+
+**RP.** Figure piane: righe separate da `/`, `0` vuoto, `1` chiaro, `2` nero;
+`^45` = inclinata di 45 gradi. Solidi: un cubo per ogni gruppo di tre cifre (x, y,
+z), uniti da `-`. Viste: altezze delle colonne di cubi (prima riga in fondo), poi
+`>F` (freccia davanti) o `>R` (freccia a destra).
+
+**MO.** `N` nero, `B` bianco, `1`–`4` tassello diagonale con l'angolo nero in alto
+a sinistra, in alto a destra, in basso a destra, in basso a sinistra.
+
+**MP.** Incroci come `B3` (colonna, riga dall'alto); `closed` = strade chiuse
+(`B2-B3`), `forbidden` = zone grigie, `via` = tappe in ordine, `route` = soluzione.
+
+**CL, SS e DM** hanno un formato proprio, senza punteggio per riga: CL due stringhe
+e la chiave `U`/`D`; SS una casella per riga con `is_target`; DM un disegno per
+riga con ruolo, coppia e posizione sulla tavola.
 
 ## Che cosa succede se cambi un item bank
 
 `order` è la posizione nella forma e può cambiare; `item_id` è l'identità
-dell'item e non cambia mai. Dopo una modifica vanno rigenerati i moduli di
-registrazione (`Rscript R/build/build_record_forms.R`), altrimenti
-`tests/test_consistency.R` fallisce.
+dell'item e non cambia mai. Dopo una modifica si lancia
+`Rscript R/rebuild_all.R` e poi `Rscript tests/run_all.R`.

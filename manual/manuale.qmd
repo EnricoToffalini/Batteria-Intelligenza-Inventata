@@ -1,0 +1,334 @@
+---
+lang: it
+format:
+  typst:
+    papersize: a4
+    margin: {x: 2.2cm, top: 2.1cm, bottom: 1.8cm}
+    fontsize: 10pt
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("_setup.R")
+rel <- norm("attendibilita_SIMULATA.csv"); sat <- norm("saturazioni_SIMULATE.csv")
+raw <- norm("campione_grezzi_SIMULATO.csv"); scored <- norm("campione_punteggi_SIMULATO.csv")
+sub_norms <- norm("norme_subtest_SIMULATE.csv"); ind_norms <- norm("norme_indici_SIMULATE.csv"); gaps <- norm("differenze_indici_SIMULATE.csv")
+rr <- function(id, col = "attendibilita") rel[[col]][rel$misura == id]
+f2 <- function(x) formatC(x, format = "f", digits = 2, decimal.mark = ",")
+comp <- c(lapply(spec$battery$indices, function(x) unlist(x$modes$complete)), lapply(spec$battery$quotients, function(x) unlist(x$components)))
+```
+
+```{=typst}
+#import "stile.typ": *
+#show: stile.with(piede: "BII · Manuale   |   Uso didattico, non clinico. Norme simulate.")
+#page(margin: 0pt, header: none, footer: none)[
+  #place(image("_fig/copertina_manuale.png", width: 100%, height: 100%, fit: "cover"))
+  #place(dx: 2.2cm, dy: 2.4cm, block(width: 16.5cm)[
+    #set text(font: bastoni, fill: verde)
+    #set par(leading: 0.45em, justify: false)
+    #text(size: 62pt, weight: "bold")[BII]
+    #v(-1.5em)
+    #text(size: 21pt, weight: "bold")[Batteria d'Intelligenza Inventata]
+    #v(-0.3em)
+    #line(length: 3cm, stroke: 3pt + sabbia)
+    #text(size: 15pt)[Manuale]
+    #v(0.2em)
+    #text(size: 9.5pt, fill: grigio)[Versione didattica 1.0. Corso di Psicologia dell'Intelligenza.\
+    Non è uno strumento clinico; le norme sono simulate.]
+  ])
+]
+#block(below: 1.2em)[#text(font: bastoni, size: 19pt, weight: "bold", fill: verde)[Indice]#v(-0.5em)#line(length: 100%, stroke: 1.2pt + verde)]
+#[
+  #set text(size: 9pt)
+  #show outline.entry.where(level: 1): it => { v(0.55em, weak: true); strong(text(fill: verde, it)) }
+  #block(height: 12.6cm, columns(2, gutter: 1cm, outline(title: none, depth: 2, indent: 1em)))
+]
+#avviso("Da leggere prima di tutto")[La BII è una batteria *inventata per la didattica*. Gli item non sono stati provati su persone e le norme sono *simulate al computer*. Nessun punteggio descrive una persona reale. Non si usa per diagnosi, certificazioni, selezione o consulenza.]
+```
+
+# Che cos'è la BII
+
+La BII riproduce la struttura di una batteria di intelligenza individuale per età da 6;0 a 21;11 anni. Serve a imparare come si somministra, si corregge e si interpreta un test di questo tipo, e come se ne valuta la qualità. È anche un punto di partenza: gli studenti possono cambiare gli item, raccogliere dati e sostituire le norme simulate.
+
+I subtest sono quindici. Nove (*core*) formano il QI totale. Tre (di *completamento*) completano gli indici. Tre (*supplementari*) servono solo per un approfondimento qualitativo.
+
+```{r}
+#| output: asis
+d <- data.frame(Sigla = ids, Subtest = name_of(ids), Dominio = vapply(ids, function(i) spec$subtests[[i]]$domain, ""),
+  Ruolo = vapply(ids, function(i) ruolo[[spec$subtests[[i]]$role]], ""), Grezzo = vapply(ids, function(i) paste0("0–", spec$subtests[[i]]$scoring$raw_max), ""),
+  `Che cosa chiede` = vapply(ids, function(i) spec$subtests[[i]]$construct, ""), check.names = FALSE)
+typ_table(d, c("auto", "4.3cm", "auto", "auto", "auto", "1fr"))
+```
+
+# Quadro teorico
+
+## Fattore g e abilità ampie
+
+La BII segue un modello gerarchico di tipo CHC, con un fattore generale **g** dominante e sei abilità ampie: intelligenza cristallizzata (Gc), fluida (Gf), visuo-spaziale (Gv), memoria di lavoro (Gwm), velocità (Gs), apprendimento e recupero (Glr).
+
+```{r}
+#| output: asis
+figura(model_svg(), "Figura 1. Il modello della BII: g, sei abilità ampie, quindici subtest.")
+```
+
+Il punto di partenza è un dato empirico: le prove cognitive correlano tutte positivamente fra loro (*positive manifold*). Chi va bene in una tende ad andare bene nelle altre. Il fattore g riassume questa covarianza. Che cosa la produca è una domanda aperta: un'abilità comune, processi sovrapposti o un'influenza reciproca durante lo sviluppo (mutualismo) sono spiegazioni diverse dello stesso dato.
+
+Le sei abilità non hanno lo stesso peso. Gf e Gc sono le più vicine a g; la velocità è più periferica. Per questo il QI rapido usa solo SP, RS, MR e RR, e per questo un punteggio basso in velocità dice poco, da solo, sull'intelligenza.
+
+## Il QI è un indicatore, non il costrutto
+
+L'intelligenza generale è il costrutto; il QI è una sua misura imperfetta, espressa rispetto ai coetanei. Un altro insieme di prove, se ampio e vario, darebbe un QI molto simile (*indifferenza dell'indicatore*). Contano quindi l'ampiezza e la varietà delle prove più del singolo contenuto.
+
+## Che cosa si può interpretare
+
+Il QI totale somma molte prove diverse. Gli errori e le particolarità di ciascuna in buona parte si compensano, e resta soprattutto g. Gli indici sommano due prove soltanto, e anche in loro una parte consistente della varianza viene da g. Una volta tolta questa parte, ciò che rimane di specifico è poco e misurato male.
+
+Ne segue la regola usata in tutto il manuale: **si interpreta prima di tutto il QI totale; gli indici solo con cautela, e un profilo solo se altre informazioni indipendenti vanno nella stessa direzione.**
+
+## Sviluppo
+
+I punteggi grezzi crescono con l'età, in fretta nell'infanzia e poi sempre meno. Gf, memoria di lavoro e velocità si stabilizzano prima; Gc continua a crescere più a lungo. Il confronto con i coetanei toglie questo effetto: un QI stabile a 8 e a 14 anni indica la stessa posizione relativa, non la stessa prestazione.
+
+```{r}
+#| output: asis
+figura(growth_svg(raw), "Figura 2. Dati simulati. Punteggio grezzo per età, in percentuale del massimo, in un subtest per dominio. Linea: mediana; fascia: 68% centrale delle persone.")
+```
+
+# Materiali e preparazione
+
+I materiali sono nella cartella `stampa/`. Vanno stampati in A4 **al 100%**, senza adattamento alla pagina.
+
+```{r}
+#| output: asis
+typ_table(data.frame(File = c("libretto_stimoli.pdf", "foglio_CL.pdf, foglio_SS.pdf", "fogli_MP.pdf", "tasselli_MO.pdf", "filler_F15_V.pdf", "protocollo.pdf", "griglie_correzione.pdf, griglia_correzione_CL.pdf"),
+  Contenuto = c("Stimoli di MR, RR, MO, RP, DM e PG, figura di prova di SP", "Fogli a tempo con esempi", "Mappe da risolvere a matita", "48 tasselli da incollare su cartoncino e ritagliare", "Compito riempitivo per l'intervallo di CR", "Protocollo per registrare le risposte e calcolare i punteggi", "Soluzioni di SS, MP, DM e CL"),
+  Copie = c("una, riutilizzabile", "una per persona", "una per persona", "un kit, riutilizzabile", "una per persona, se serve", "una per persona", "una, solo per l'esaminatore")), c("5.5cm", "1fr", "4cm"))
+```
+
+```{r}
+#| output: asis
+figura("_fig/postazione.png", "Figura 3. La postazione vista dall'alto. L'esaminatore siede di fronte alla persona e tiene dalla propria parte protocollo e cronometro.", "11.5cm")
+```
+
+Servono anche un cronometro, due matite, una penna, una gomma e fogli bianchi. L'ambiente deve essere silenzioso e ben illuminato. La batteria completa dura circa due ore: conviene dividerla in due sedute, la prima con il QI totale.
+
+Prima di iniziare si spiega che alcune domande saranno facili e altre difficili, e che nessuno risponde a tutte. Si incoraggia l'impegno («Stai lavorando bene»), mai la correttezza della risposta.
+
+Sul protocollo si scrive un **codice**, mai il nome.
+
+# Somministrazione
+
+```{r}
+#| output: asis
+stampa_somministrazione()
+```
+
+# Dal punteggio grezzo al QI
+
+1. **Grezzo.** Si sommano i punti di ogni subtest, compresi quelli assegnati sotto il basale.
+2. **Punteggio ponderato (PP).** Si cerca il grezzo nella tabella della fascia d'età (Appendice A). I PP hanno media 10 e deviazione standard 3.
+3. **Somma dei PP.** Si sommano i PP dei subtest previsti per ogni indice.
+4. **Punteggio standard (SS).** Si converte la somma con la tabella del gruppo d'età (Appendice B). Gli SS hanno media 100 e deviazione standard 15.
+5. **Intervallo di confidenza.** Si riporta sempre insieme al punteggio.
+
+```{r}
+#| output: asis
+typ_table(data.frame(Misura = names(comp), Nome = name_of(names(comp)), Subtest = vapply(comp, paste, "", collapse = " + ")), c("auto", "1fr", "auto"))
+```
+
+Se manca un subtest non si calcolano i punteggi che lo richiedono: non si sostituisce con un altro e non si stima. I subtest supplementari (CS, QS, MP) hanno un PP ma non entrano in nessun indice.
+
+Gli stessi calcoli si fanno con l'applicazione Shiny (`shiny/app.R`), utile per controllare quelli a mano.
+
+# Proprietà psicometriche simulate
+
+```{r}
+#| output: asis
+typ("#avviso(\"Che cosa sono questi numeri\")[", nrow(raw), " persone *simulate* hanno prodotto tutti i valori di questo capitolo. Mostrano come si presenterebbe la documentazione di una batteria e sono stati scelti per somigliare a valori tipici in letteratura. Non sono prove di validità della BII.]")
+```
+
+## Campione e norme
+
+Il campione simulato ha 10 persone per ogni mese di età, da 6;0 a 21;11. A ogni persona sono state assegnate un'abilità generale, sei abilità ampie e una parte specifica per ogni subtest. Da queste derivano le risposte ai singoli item, a cui sono state applicate le stesse regole di partenza, inversione e interruzione del manuale.
+
+Le norme dei subtest usano il *continuous norming*: un modello GAMLSS con distribuzione beta-binomiale descrive come media e dispersione cambiano con l'età. Ogni fascia sfrutta così le informazioni di tutto il campione e non solo dei pochi casi al suo interno.
+
+## Attendibilità
+
+```{r}
+#| output: asis
+d <- data.frame(Misura = rel$misura, Attendibilità = f2(rel$attendibilita), `Stabilità a un mese` = f2(rel$stabilita_1_mese), `Errore standard di misura` = formatC(rel$SEM, format = "f", digits = 1, decimal.mark = ","))
+names(d) <- c("Misura", "Attendibilità", "Stabilità a un mese", "Errore standard di misura")
+typ_table(d, c("3cm", "1fr", "1fr", "1fr"), c("left", "center", "center", "center"), whole = TRUE)
+```
+
+L'attendibilità è la correlazione fra due somministrazioni simulate con le stesse abilità e un errore casuale diverso. La stabilità aggiunge piccoli cambiamenti reali dell'abilità.
+
+Il QI totale è la misura più attendibile (`r f2(rr("QI_totale"))`), gli indici lo sono meno (da `r f2(min(rel$attendibilita[rel$misura %in% names(spec$battery$indices)]))` a `r f2(max(rel$attendibilita[rel$misura %in% names(spec$battery$indices)]))`), i singoli subtest meno ancora. DM, con soli 8 punti, si ferma a `r f2(rr("DM"))`: non si interpreta mai da solo.
+
+## Struttura fattoriale
+
+Il modello gerarchico, con sei fattori e g al livello superiore, descrive bene i dati simulati; un solo fattore li descrive peggio. È un risultato atteso, perché i dati sono stati generati proprio così: mostra solo che punteggi e norme conservano la struttura di partenza.
+
+```{r}
+#| output: asis
+d <- data.frame(Subtest = paste0(name_of(sat$subtest), " (", sat$subtest, ")"), Dominio = sat$dominio, g = f2(sat$g), `Dominio, tolto g` = f2(sat$dominio_senza_g))
+names(d) <- c("Subtest", "Dominio", "Saturazione in g", "Saturazione nel dominio, tolto g")
+typ_table(d, c("1fr", "auto", "auto", "auto"), c("left", "center", "center", "center"), whole = TRUE)
+```
+
+## Quanto pesa g
+
+```{r}
+#| output: asis
+i <- rel$tipo == "indice"
+d <- data.frame(M = name_of(rel$misura[i]), a = f2(rel$varianza_g[i]), b = ifelse(is.na(rel$varianza_dominio[i]), "–", f2(rel$varianza_dominio[i])))
+names(d) <- c("Misura", "Varianza dovuta a g", "Varianza dovuta al solo dominio")
+typ_table(d, c("1fr", "auto", "auto"), c("left", "center", "center"))
+```
+
+```{r}
+#| output: asis
+figura(share_svg(rel), "Figura 4. Dati simulati. Da che cosa dipende la varianza di ogni punteggio.")
+```
+
+La prima colonna è l'omega gerarchico. Nel QI totale g spiega circa il `r round(100 * rr("QI_totale", "varianza_g"))`% della varianza. In quasi tutti gli indici il dominio, tolto g, ne spiega una quota piccola; nella velocità è più alta. Per esempio, in qIF la quota propria è `r f2(rr("qIF", "varianza_dominio"))`: un qIF basso con un QI basso dice quasi solo che il QI è basso.
+
+# Interpretazione
+
+## In che ordine
+
+1. **Validità della seduta.** Collaborazione, stanchezza, lingua, vista e udito, interruzioni.
+2. **QI totale**, con intervallo di confidenza e percentile.
+3. **Indici**, solo se la differenza è affidabile e abbastanza rara.
+4. **Subtest e osservazioni**, come ipotesi da verificare altrove, mai come conclusioni.
+
+```{r}
+#| output: asis
+d <- data.frame(SS = c("130 e oltre", "116–129", "85–115", "70–84", "69 e meno"), Descrizione = c("Molto alto", "Alto", "Nella norma", "Basso", "Molto basso"), P = c("circa 2%", "circa 13%", "circa 68–70%", "circa 13%", "circa 2%"))
+names(d) <- c("Punteggio standard", "Descrizione", "Persone attese")
+typ_table(d, c("auto", "1fr", "auto"))
+```
+
+Le etichette sono convenzioni su una dimensione continua. Fra 84 e 85 non cambia nulla di reale. Un QI sotto 70 non basta per una diagnosi di disabilità intellettiva: servono anche una compromissione del funzionamento adattivo e un'insorgenza nell'età evolutiva.
+
+## Differenze fra indici
+
+Una differenza va guardata in due modi. È **affidabile** se supera quella che l'errore di misura produrrebbe da solo. È **rara** se poche persone ne hanno una simile. Molte differenze sono affidabili ma comuni, e quindi normali.
+
+```{r}
+#| output: asis
+names(gaps) <- c("Indice", "Indice", "Affidabile (95%)", "Superata dal 10%", "Superata dal 5%")
+typ_table(gaps, c("auto", "auto", "1fr", "1fr", "1fr"), c("left", "left", "center", "center", "center"))
+```
+
+I confronti possibili sono quindici. Con così tanti confronti, trovare almeno una differenza «significativa» è frequente anche in chi non ha alcuna difficoltà. Un profilo irregolare acquista senso solo se era atteso prima di vedere i punteggi e se altre fonti lo confermano.
+
+Quando gli indici sono molto diversi fra loro il QI totale resta comunque la stima migliore dell'abilità generale; si aggiunge che il profilo è disomogeneo.
+
+{{< pagebreak >}}
+
+## Esempio svolto
+
+```{r}
+#| include: false
+core <- comp$QI_totale
+# Un caso con QI nella norma e uno scarto evidente fra Gc e velocita.
+gap_ex <- ifelse(raw$age_m %/% 12 == 10 & scored$QI_totale_SS %in% 92:106 & scored$qIC_SS %in% 95:112, scored$qIC_SS - scored$qVE_SS, NA)
+k <- which.max(ifelse(gap_ex > 34, NA, gap_ex))
+p <- scored[k, ]; band <- sub_norms[sub_norms$age_lo_m <= p$age_m & sub_norms$age_hi_m >= p$age_m, ]
+grp <- Filter(function(g) p$age_m >= g$min_months && p$age_m <= g$max_months, spec$battery$norming$index_age_groups)[[1]]$id
+row_of <- function(id) { s <- sum(p[paste0(comp[[id]], "_PP")]); ind_norms[ind_norms$indice == id & ind_norms$age_group == grp & ind_norms$sommaPP == s, ] }
+crit <- gaps[gaps[[1]] == "qIC" & gaps[[2]] == "qVE", ]
+```
+
+Persona **simulata** n. `r p$ID`, età `r p$age_m %/% 12` anni e `r p$age_m %% 12` mesi. Fascia `r band$age_band[1]`.
+
+```{r}
+#| output: asis
+both <- unlist(spec$battery$indices |> lapply(function(x) x$modes$complete))
+typ_table(data.frame(Subtest = paste0(name_of(both), " (", both, ")"), Grezzo = as.numeric(raw[k, paste0(both, "_grezzo")]), PP = as.numeric(p[paste0(both, "_PP")]), Core = ifelse(both %in% core, "sì", "")), c("1fr", "auto", "auto", "auto"), whole = TRUE)
+r <- do.call(rbind, lapply(names(comp), row_of))
+typ_table(data.frame(Misura = name_of(r$indice), `Somma PP` = r$sommaPP, SS = r$SS, `IC 95%` = paste0(r$IC95_inf, "–", r$IC95_sup), Percentile = r$percentile, check.names = FALSE), c("1fr", "auto", "auto", "auto", "auto"), whole = TRUE)
+```
+
+```{r}
+#| output: asis
+figura(profile_svg(r), "Figura 5. Profilo dell'esempio, con intervalli di confidenza al 95%. Fascia: 85–115.")
+```
+
+**Lettura.** Il QI totale è `r row_of("QI_totale")$SS` (intervallo di confidenza `r row_of("QI_totale")$IC95_inf`–`r row_of("QI_totale")$IC95_sup`), nella norma. La velocità è più bassa dell'intelligenza cristallizzata di `r p$qIC_SS - p$qVE_SS` punti. La differenza affidabile fra i due indici è `r crit[[3]]`; `r crit[[4]]` punti sono superati dal 10% delle persone. Lo scarto è quindi probabilmente reale`r if (p$qIC_SS - p$qVE_SS > crit[[4]]) " e poco comune" else ", ma non raro"`.
+
+**Che cosa si può scrivere.** «Il funzionamento intellettivo generale è nella norma. Le prove di velocità sono risultate più deboli delle altre.»
+
+**Che cosa non si può scrivere.** Che la persona ha un disturbo, che è «lenta» nella vita quotidiana, o che la velocità spiega difficoltà scolastiche. Servirebbero informazioni indipendenti: storia, osservazione, prove di lettura e scrittura.
+
+# Limiti e lavori da fare
+
+- Gli item non sono mai stati provati. Difficoltà e distrattori sono ipotesi.
+- Le norme non derivano da persone e non rappresentano nessuna popolazione.
+- Mancano prove di validità, di accordo fra correttori e di equità fra gruppi.
+- Le prove verbali e sociali dipendono dalla lingua e dall'esperienza.
+- La stampa va controllata su carta, in particolare CL, SS e i solidi di RP.
+
+I passi successivi sono descritti in `LAVORI_STUDENTI.md`: revisione degli item, prova con poche persone, pilot, analisi degli item, nuove norme.
+
+```{=typst}
+#heading(level: 1, numbering: none)[Appendice A. Dal grezzo al punteggio ponderato]
+```
+
+Norme simulate. Ogni cella riporta i grezzi che corrispondono al PP della riga. Un trattino indica che nessun grezzo dà quel PP a quell'età.
+
+```{r}
+#| output: asis
+eta <- function(b) paste(sub("-", " – ", b), "anni")
+for (lo in sort(unique(sub_norms$age_lo_m))) {
+  n <- sub_norms[sub_norms$age_lo_m == lo, ]
+  d <- data.frame(PP = 19:1, sapply(ids, function(id) vapply(19:1, function(v) { g <- n$grezzo[n$task == id & n$PP == v]; if (!any(n$task == id)) "" else if (!length(g)) "–" else if (length(g) == 1) as.character(g) else paste0(min(g), "–", max(g)) }, "")))
+  typ_table(d, c("auto", rep("1fr", 15)), rep("center", 16), size = 6.6, pad = 2.4, whole = TRUE, title = paste("Età", eta(n$age_band[1])))
+}
+```
+
+```{=typst}
+#heading(level: 1, numbering: none)[Appendice B. Dalla somma dei PP agli indici]
+```
+
+Norme simulate. SS = punteggio standard; P = percentile; IC = intervallo di confidenza al 95% attorno al punteggio vero stimato.
+
+```{r}
+#| output: asis
+for (id in names(comp)) {
+  n <- ind_norms[ind_norms$indice == id, ]; g <- unique(n$age_group)
+  d <- data.frame(s = sort(unique(n$sommaPP)))
+  for (a in g) { x <- n[n$age_group == a, ]; x <- x[match(d$s, x$sommaPP), ]; d[[paste(a, "SS")]] <- x$SS; d[[paste(a, "P")]] <- ifelse(x$percentile < .1, "<0,1", ifelse(x$percentile > 99.9, ">99,9", formatC(x$percentile, format = "f", digits = 1, decimal.mark = ","))); d[[paste(a, "IC")]] <- paste0(x$IC95_inf, "–", x$IC95_sup) }
+  # Le somme estreme che danno il punteggio minimo o massimo per tutti si omettono.
+  keep <- apply(d[paste(g, "SS")], 1, function(v) !(all(v <= 40) || all(v >= 160)))
+  typ_table(d[keep, ], c("auto", rep("1fr", 9)), rep("center", 10), size = 7.2, pad = if (grepl("^QI", id)) 1.72 else 1.9, whole = length(comp[[id]]) == 2, title = paste0(name_of(id), " (", paste(comp[[id]], collapse = " + "), ")"), header = c("Somma", as.vector(t(outer(sub(" anni", " a.", g), c("SS", "P", "IC"), paste)))))
+}
+```
+
+```{=typst}
+#heading(level: 1, numbering: none)[Appendice C. Istruzioni, chiavi e criteri di correzione]
+```
+
+```{r}
+#| output: asis
+for (f in c("SP", "RS", "CS", "MR", "RR", "QS", "MO", "RP", "MP", "SM", "PG", "CR", "tempo_e_memoria")) {
+  # Pagina nuova solo se in quella corrente resta poco spazio.
+  if (f != "SP") typ("#v(1.2em)\n#block(breakable: false, height: 10cm, above: 0pt, below: 0pt)[]\n#v(-10cm)")
+  x <- leggi_md(file.path("items", "rubrics", paste0(f, ".md")))
+  # Per MO la chiave e una figura, non una tabella di sigle.
+  if (f == "MO") x <- senza_sezioni(x, "^## Chiave rapida")
+  cat("\n\n", paste(scala_titoli(x, 1, TRUE), collapse = "\n"), "\n\n", sep = "")
+  if (f == "MO") {
+    b <- bank("MO"); b <- b[b$item_type == "scored", ]
+    cat("\n\n### Chiave rapida\n\n")
+    typ("#block(breakable: false)[#grid(columns: (1fr,) * 4, row-gutter: 12pt, align: center, ", paste0("[#image(\"", mapply(mosaic_svg, b$target, seq_len(nrow(b))), "\", width: 2.3cm)#v(-0.5em)*", seq_len(nrow(b)), "* #text(size: 8pt, fill: grigio)[", b$n_tiles, " tasselli]]", collapse = ", "), ")]")
+  }
+}
+```

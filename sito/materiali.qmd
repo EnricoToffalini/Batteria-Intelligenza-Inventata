@@ -1,0 +1,41 @@
+---
+title: "Materiali"
+subtitle: "PDF pronti da stampare, in A4 al 100%"
+---
+
+```{r}
+#| include: false
+source("_sito.R")
+```
+
+Si stampa **senza adattamento alla pagina**: nel foglio dei tasselli una linea di 50 mm permette di controllare la scala. Servono anche un cronometro, due matite, una penna, una gomma e fogli bianchi.
+
+## Per la somministrazione
+
+```{r}
+#| output: asis
+stampati(data.frame(
+  file = c("manuale", "protocollo", "libretto_stimoli", "tasselli_MO", "foglio_CL", "foglio_SS", "fogli_MP", "filler_F15_V"),
+  titolo = c("Manuale", "Protocollo di registrazione", "Libretto degli stimoli", "Tasselli di MO", "Foglio CL", "Foglio SS", "Fogli MP", "Foglio F15-V"),
+  testo = c("Teoria, istruzioni, norme simulate e criteri di correzione.", "Per registrare le risposte e calcolare i punteggi.", "MR, RR, MO, RP, DM e PG, più la figura di prova di SP.", "48 tasselli da incollare su cartoncino e ritagliare.", "Confronti Lampo, prova a tempo.", "Scansione Selettiva, prova a tempo.", "Mappe da risolvere a matita.", "Compito riempitivo per l'intervallo di CR."),
+  copie = c("Una copia", "Una per persona", "Una copia, riutilizzabile", "Un kit, riutilizzabile", "Una per persona", "Una per persona", "Una per persona", "Una per persona, se serve")))
+```
+
+## Solo per l'esaminatore
+
+```{r}
+#| output: asis
+stampati(data.frame(file = c("griglie_correzione", "griglia_correzione_CL"), titolo = c("Griglie di correzione", "Griglia di correzione CL"),
+  testo = c("Soluzioni di SS, MP e DM.", "Soluzioni di Confronti Lampo."), copie = "Una copia"))
+```
+
+## La postazione
+
+```{r}
+#| output: asis
+figura_web("fig/postazione.png", "La postazione vista dall'alto. L'esaminatore siede di fronte alla persona e tiene dalla propria parte protocollo e cronometro.", "Tavolo visto dall'alto con libretto, protocollo, cronometro e tasselli", "560px")
+```
+
+## Per chi registra i dati al computer
+
+I [moduli CSV](https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata/tree/main/data/record_forms) hanno una riga per item. Per una raccolta con più persone ci sono i [modelli comuni](https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata/tree/main/data/templates) e le [istruzioni](https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata/blob/main/data/README.md). Si usa sempre un codice, mai il nome.

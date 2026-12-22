@@ -1,6 +1,6 @@
 # Test del motore generico: le regole devono venire dalla spec, non dal codice.
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 
 spec <- read_bii_spec(root)
 
@@ -106,7 +106,9 @@ for (id in subtests_with_item_bank(root, spec)) {
     stop(id, ": punto di partenza oltre il numero di item presenti nell'item bank.")
   }
   # Ogni eta prevista dalla batteria deve trovare un punto di partenza.
+  eligible <- if (is.null(context$spec$age_eligibility_months)) c(72L, 263L) else unlist(context$spec$age_eligibility_months)
   for (age in c(72L, 107L, 108L, 155L, 156L, 263L)) {
+    if (age < eligible[1] || age > eligible[2]) next
     subtest_start_item(age, context$spec)
   }
 }

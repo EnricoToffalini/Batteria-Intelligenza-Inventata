@@ -19,7 +19,7 @@ a 36. È l'unica correzione psicometrica applicata prima della costruzione, non
 dopo: il difetto era visibile leggendo la spec, senza bisogno di simulare nulla.
 
 **Confermato dopo la costruzione.** Il report di routing
-(`R/build/routing_qa.R`, 4000 casi simulati per fascia d'età) mostra **0% al
+(`R/routing_qa.R`, 4000 casi simulati per fascia d'età) mostra **0% al
 punteggio massimo** in tutte le tre fasce, contro il rischio esplicito di
 saturazione della struttura a 4 livelli. Il pavimento resta anch'esso allo 0%.
 Vedi decision record 0006.
@@ -54,7 +54,7 @@ somministrato subito prima delle sue prove scored.
 
 ## Vincoli sulle sequenze generate
 
-Le sequenze sono estratte a caso da `R/build/build_sm_items.R` (seed fisso) ma
+Le sequenze sono estratte a caso da `R/build_sm_items.R` (seed fisso) ma
 **filtrate**, per lo stesso motivo delle sequenze di PG: una sequenza che si
 risolve con una scorciatoia non misura più il carico dichiarato.
 

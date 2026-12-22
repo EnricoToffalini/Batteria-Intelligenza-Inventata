@@ -1,0 +1,16 @@
+"indice_1","indice_2","differenza_critica_95","superata_dal_10_percento","superata_dal_5_percento"
+"qIC","qIF",17,23,28
+"qIC","qVS",17,26,31
+"qIC","qML",16,26,31
+"qIC","qVE",14,29,35
+"qIC","qAR",19,29,34
+"qIF","qVS",18,25,30
+"qIF","qML",17,27,32
+"qIF","qVE",16,29,34
+"qIF","qAR",20,28,32
+"qVS","qML",17,27,33
+"qVS","qVE",15,30,36
+"qVS","qAR",19,28,34
+"qML","qVE",14,30,36
+"qML","qAR",18,29,34
+"qVE","qAR",17,31,37

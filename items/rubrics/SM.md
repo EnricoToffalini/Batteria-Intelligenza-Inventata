@@ -90,7 +90,7 @@ persona sbaglia, mostrare la risposta corretta e rifare l'esempio una volta.
 | 7 | SM-SC-23 | 3 6 4 1 9 2 8 | 1 2 3 4 6 8 9 |
 | 7 | SM-SC-24 | 1 4 5 9 7 6 2 | 1 2 4 5 6 7 9 |
 
-> Le sequenze effettive sono generate da `R/build/build_sm_items.R` con seed
+> Le sequenze effettive sono generate da `R/build_sm_items.R` con seed
 > fisso: se questa tabella e `items/source/SM.csv` divergono, vale il CSV.
 > Aggiornare questa tabella dopo qualunque rigenerazione o modifica manuale.
 

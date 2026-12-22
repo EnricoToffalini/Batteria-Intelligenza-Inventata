@@ -2,9 +2,9 @@
 # Chiude i controlli minimi previsti dalla fase 0 della roadmap: file mancanti,
 # ID duplicati, range incompatibili, riferimenti a risorse inesistenti.
 
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
-source(file.path(root, "R", "build", "build_record_forms.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
+source(file.path(root, "R", "build_record_forms.R"), local = TRUE)
 
 spec <- read_bii_spec(root)
 banked <- subtests_with_item_bank(root, spec)
@@ -74,7 +74,7 @@ for (id in banked) {
 form_ids <- record_form_subtests(root)
 timed_ids <- spec$battery$subtest_order[vapply(
   spec$subtests[spec$battery$subtest_order],
-  function(st) identical(st$administration$route_type, "fixed_time"),
+  function(st) identical(st$scoring$type, "derived_from_response_components"),
   logical(1)
 )]
 stopifnot(
@@ -90,7 +90,7 @@ for (id in form_ids) {
   if (!identical(readLines(path, warn = FALSE), record_form_lines(id, root))) {
     stop(
       id, ": il modulo di registrazione non corrisponde all'item bank. ",
-      "Rigenerarlo con Rscript R/build/build_record_forms.R."
+      "Rigenerarlo con Rscript R/build_record_forms.R."
     )
   }
 }

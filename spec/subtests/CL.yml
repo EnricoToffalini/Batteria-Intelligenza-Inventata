@@ -11,6 +11,9 @@ symbol_vocabulary: ["○", "△", "□", "◆", "+", "★"]
 item_ordering: fixed_sheet
 n_scored_items: 100
 n_practice_items: 10
+stimulus_source:
+  path: items/source/CL.csv
+  status: complete_draft
 scoring:
   type: derived_from_response_components
   raw_min: 0

@@ -7,7 +7,7 @@
 # un distrattore, l'item ha una seconda risposta difendibile. È il difetto
 # trovato nel QA di RR-SC-06, RR-SC-16 e RR-SC-20 (packet N11).
 
-source(file.path(root, "R", "items", "load_items.R"), local = TRUE)
+source(file.path(root, "R", "load_items.R"), local = TRUE)
 rr <- load_item_bank("RR", root)
 items <- rbind(rr$practice, rr$items)
 items <- items[items$family == "rule_induction", ]

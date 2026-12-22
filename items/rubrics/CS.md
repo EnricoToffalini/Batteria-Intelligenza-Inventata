@@ -209,4 +209,4 @@ La scala 2/1/0 è progettuale. In particolare la distinzione fra 2 e 1 dipende
 dal giudizio dell'esaminatore: prima di considerare CS stabile serve un
 controllo di accordo fra due correttori indipendenti sugli stessi protocolli.
 Modello e istruzioni: `data/templates/scorer_agreement.csv` e
-`R/data/check_scorer_agreement.R` (vedi `data/README.md`).
+`R/check_scorer_agreement.R` (vedi `data/README.md`).

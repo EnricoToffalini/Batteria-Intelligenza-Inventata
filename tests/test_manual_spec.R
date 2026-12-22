@@ -3,13 +3,11 @@
 # li confronta con la spec, perché una copia in prosa diverge in silenzio: è
 # successo con il filler di CR, indicato come F15_A mentre la spec assegna F15_V.
 
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 spec <- read_bii_spec(root)
 manual <- readLines(file.path(root, "manual", "ADMINISTRATION.md"), encoding = "UTF-8", warn = FALSE)
 
-complete <- names(spec$subtests)[vapply(spec$subtests, function(st) {
-  identical(st$item_bank$status, "complete_draft")
-}, logical(1))]
+complete <- complete_subtests(spec)
 
 manual_section <- function(id) {
   tops <- grep("^# ", manual)
@@ -96,9 +94,7 @@ for (name in names(sequences)) {
   row <- sequence_rows[[match(sequence_names[[name]], vapply(sequence_rows, `[`, "", 1))]]
   steps <- unlist(sequences[[name]], use.names = FALSE)
   planned <- paste(vapply(steps, sequence_label, ""), collapse = ", ")
-  available <- paste(vapply(steps[step_subtest(steps) %in% complete], sequence_label, ""), collapse = ", ")
   if (!identical(row[2], planned)) stop("Manuale: ordine di ", name, " diverso dalla spec: ", row[2])
-  if (!identical(row[3], available)) stop("Manuale: subtest disponibili di ", name, " diversi dalla spec: ", row[3])
 }
 
 # --- durate previste ------------------------------------------------------------
@@ -112,7 +108,7 @@ duration_ids <- vapply(duration_rows, `[`, "", 1)
 if (!setequal(duration_ids, complete)) stop("Manuale: la tabella delle durate non copre i subtest completi.")
 for (row in duration_rows) {
   timing <- spec$subtests[[row[1]]]$timing
-  expected <- if (!is.null(timing$planned_minutes)) span(timing$planned_minutes) else paste0(
+  expected <- if (!is.null(timing$planned_minutes)) span(timing$planned_minutes) else if (!is.null(timing$fixed_minutes)) span(timing$fixed_minutes) else paste0(
     "studio ", span(timing$study_minutes), ", intervallo ", timing$retention_minutes,
     ", recupero ", span(timing$retrieval_minutes)
   )

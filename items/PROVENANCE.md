@@ -13,12 +13,22 @@ esterne. Sono materiale `mock`, non item validati.
 | `CS.csv` | mock, draft | creato per BII; situazioni quotidiane inventate |
 | `QS.csv` | mock, draft | creato per BII; problemi quantitativi inventati |
 | `CR.csv` | mock, draft | creato per BII; coppie di parole comuni scelte a caso |
-| `PG.csv` | mock, draft | generato da `R/build/build_pg_items.R` con seed fisso |
-| `SM.csv` | mock, draft | generato da `R/build/build_sm_items.R` con seed fisso |
+| `PG.csv` | mock, draft | generato da `R/build_pg_items.R` con seed fisso |
+| `SM.csv` | mock, draft | generato da `R/build_sm_items.R` con seed fisso |
+| `MR.csv` | mock, draft | generato da `R/build_visual_items.R`; regole scritte per BII |
+| `RP.csv` | mock, draft | generato da `R/build_visual_items.R` con seed fisso |
+| `MO.csv` | mock, draft | generato da `R/build_visual_items.R`; figure geometriche elementari |
+| `MP.csv` | mock, draft | generato da `R/build_visual_items.R` con seed fisso |
+| `CL.csv` | mock, draft | generato da `R/build_visual_items.R` con seed fisso |
+| `SS.csv` | mock, draft | generato da `R/build_visual_items.R` con seed fisso |
+| `DM.csv` | mock, draft | generato da `R/build_visual_items.R`; disegni astratti inventati |
 
-Otto subtest hanno una forma completa in bozza: SP (18 item), RS (24), RR (20),
-CS (10), QS (12), CR (14), PG (16) e SM (36). Gli altri sette non hanno ancora
-un item bank.
+Le quattro immagini raster in `immagini/` (le due copertine, la finestra
+per SP e la postazione del manuale) sono
+state generate con uno strumento di IA (Codex) su descrizione originale. Il
+carattere del sito, Libertinus Serif, ha licenza SIL OFL 1.1 (`sito/font/OFL.txt`).
+
+Tutti i quindici subtest hanno una forma completa in bozza.
 
 Questa dichiarazione documenta il processo seguito, ma non garantisce che non
 esistano somiglianze casuali con altri materiali. Prima della diffusione ampia

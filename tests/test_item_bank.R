@@ -1,4 +1,4 @@
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 spec <- read_bii_spec(root)
 
 required_columns <- c(
@@ -7,6 +7,9 @@ required_columns <- c(
   "source_status", "review_status"
 )
 item_files <- list.files(file.path(root, "items", "source"), pattern = "\\.csv$", full.names = TRUE)
+# CL, SS e DM non hanno item scored uno per uno: il loro materiale e
+# controllato in test_visual_items.R.
+item_files <- item_files[!sub("\\.csv$", "", basename(item_files)) %in% names(Filter(function(st) !is.null(st$stimulus_source), spec$subtests))]
 if (length(item_files) == 0L) stop("Nessun item bank CSV trovato.")
 
 all_ids <- character()
@@ -63,9 +66,9 @@ for (item_file in item_files) {
       mc_columns <- c("option_a", "option_b", "option_c", "option_d", "correct_answer", "distractor_rationale")
       missing_mc <- setdiff(mc_columns, names(items))
       if (length(missing_mc)) stop(basename(item_file), ": colonne scelta multipla mancanti: ", paste(missing_mc, collapse = ", "))
-      options <- items[items$subtest == id, c("option_a", "option_b", "option_c", "option_d"), drop = FALSE]
+      options <- items[items$subtest == id, grep("^option_[a-e]$", names(items)), drop = FALSE]
       if (any(options == "") || any(apply(options, 1, anyDuplicated) > 0L)) stop(basename(item_file), ": opzioni vuote o duplicate.")
-      if (any(!items$correct_answer[items$subtest == id] %in% LETTERS[1:4])) stop(basename(item_file), ": correct_answer non valida.")
+      if (any(!items$correct_answer[items$subtest == id] %in% LETTERS[seq_along(options)])) stop(basename(item_file), ": correct_answer non valida.")
       if (any(items$distractor_rationale[items$subtest == id] == "")) stop(basename(item_file), ": rationale dei distrattori mancante.")
     }
   }

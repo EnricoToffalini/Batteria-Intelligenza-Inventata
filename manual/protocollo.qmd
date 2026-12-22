@@ -1,0 +1,109 @@
+---
+lang: it
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, top: 1.5cm, bottom: 1.6cm}
+    fontsize: 9.5pt
+execute: {echo: false, warning: false, message: false}
+---
+
+```{r}
+#| include: false
+FIG <- "_fig_protocollo" # non quella del manuale: i due si compongono insieme
+source("_setup.R")
+line <- ty("#campo()"); lunga <- ty("#campo(w: 100%)")
+punti <- function(top) ty(paste0("#punti(", paste(top:0, collapse = ", "), ")"))
+campi <- function(...) typ("#block(above: 0.8em, below: 0.9em)[", ..., "]")
+short <- function(x, n) ifelse(nchar(x) > n, paste0(substr(x, 1, n - 1), "…"), x)
+start_text <- function(id) {
+  s <- spec$subtests[[id]]$administration$start_points; if (is.null(s)) return("")
+  paste0("```{=typst}\n#block(sticky: true)[*Partenza:* ", paste(vapply(s, function(r) { a <- unlist(r$age_months); paste0(a[1] %/% 12, "–", a[2] %/% 12, " anni: ", if (is.null(r$item)) paste("livello", r$sequence_length) else paste("item", r$item)) }, ""), collapse = "; "), ".]\n```\n")
+}
+```
+
+```{=typst}
+#import "stile.typ": *
+#show: stile.with(piede: "BII · Protocollo di registrazione   |   Uso didattico, non clinico. Norme simulate.", titolo_corrente: false, capitoli: false)
+#block(width: 100%, fill: verde, inset: (x: 14pt, y: 12pt), below: 0.9em, grid(columns: (1fr, auto), align: horizon,
+  text(font: bastoni, fill: white)[#text(size: 24pt, weight: "bold")[BII]#h(0.6em)#text(size: 13pt)[Protocollo di registrazione]],
+  text(font: bastoni, size: 7.5pt, fill: crema)[Scrivere un codice, mai il nome]))
+#block(width: 100%, stroke: 0.6pt + verde, inset: 9pt, grid(columns: (1.2fr, 1fr, 1.1fr, 1.4fr), column-gutter: 10pt,
+  [Codice #campo(w: 2.4cm)], [Data #campo(w: 2.2cm)], [Età #campo(w: 0.8cm) a. #campo(w: 0.8cm) m.], [Esaminatore #campo(w: 2.7cm)]))
+```
+
+## Riepilogo
+
+```{r}
+#| output: asis
+in_index <- function(id) { h <- names(Filter(function(x) id %in% unlist(x$modes$complete), spec$battery$indices)); if (length(h)) h else "–" }
+d <- data.frame(Subtest = paste0(ids, " – ", name_of(ids)), Max = vapply(ids, function(i) as.character(spec$subtests[[i]]$scoring$raw_max), ""), Grezzo = line, PP = line,
+  Rapido = ifelse(ids %in% unlist(spec$battery$quotients$QI_rapido$components), line, ""), Totale = ifelse(ids %in% unlist(spec$battery$quotients$QI_totale$components), line, ""), Indice = vapply(ids, in_index, ""))
+typ_table(d, c("1fr", "auto", "auto", "auto", "auto", "auto", "auto"), c("left", rep("center", 6)), size = 9, header = c("Subtest", "Max", "Grezzo", "PP", "PP per QI rapido", "PP per QI totale", "Indice"), pad = 3.4)
+comp <- c(lapply(spec$battery$indices, function(x) unlist(x$modes$complete)), lapply(spec$battery$quotients, function(x) unlist(x$components)))
+typ_table(data.frame(a = paste0(name_of(names(comp)), " (", vapply(comp, paste, "", collapse = " + "), ")"), b = line, c = line, d = line, e = line), c("1fr", "auto", "auto", "auto", "auto"), c("left", rep("center", 4)), size = 9, header = c("Indice", "Somma PP", "SS", "IC 95%", "Percentile"), pad = 4)
+```
+
+```{=typst}
+#block(width: 100%, height: 1.7cm, stroke: 0.5pt + luma(60%), inset: 6pt)[#text(size: 8pt, fill: grigio)[Osservazioni: collaborazione, stanchezza, interruzioni, lingua]]
+```
+
+**Quando un item non ha una risposta:** OM = omesso (0 punti); SB = sotto basale (punti pieni); SC = sopra ceiling (0 punti); ME = mancante per motivo esterno; IN = invalidato. Con ME o IN il totale non si calcola. Scrivere **Q** accanto alla risposta se si è chiesto un chiarimento.
+
+```{=typst}
+#pagebreak()
+= Profilo
+```
+
+```{r}
+#| output: asis
+typ("#align(center, image(\"", blank_profile_svg(), "\", width: 100%))\n#didascalia[Segnare un punto per ogni punteggio e unire i punti dello stesso dominio. Fascia colorata: una deviazione standard sopra e sotto la media. Negli indici aggiungere un tratto verticale per l'intervallo di confidenza.]")
+```
+
+```{r}
+#| output: asis
+for (id in unlist(list("MR", "SP", "RR", "RS", "MO", "SM", "CR", "RP", "CL", "DM", "CS", "SS", "QS", "PG", "MP"))) {
+  st <- spec$subtests[[id]]
+  # Salti decisi a vista: un subtest breve non si divide fra due pagine.
+  if (id %in% c("RS", "DM", "QS", "PG")) typ("#pagebreak(weak: true)")
+  cat("\n\n## ", id, " – ", st$name, "\n\n", sep = "")
+  if (id %in% c("CL", "SS", "DM")) {
+    campi(if (id == "DM") "Fine studio ore #campo() #h(1em) Inizio riconoscimento ore #campo() #h(1em) Ritardo #campo() minuti (14–16)" else paste0("Tempo limite: ", format(st$timing$fixed_minutes), " minuti #h(1em) Tempo effettivo #campo()"))
+    lab <- c(correct = "Corrette", errors = "Errori", omissions = "Omissioni", hits = "Bersagli", false_alarms = "Falsi allarmi")[names(st$scoring$components)]
+    if (id == "DM") campi("Figure indicate (al massimo 8): #punti(..range(1, 17))")
+    campi(paste0(lab, " #campo()", collapse = " #h(1em) "), " #h(1em) *Grezzo* #campo() (", if (id == "CL") "corrette − errori" else "bersagli − falsi allarmi", ", minimo 0)")
+    next
+  }
+  b <- bank(id); b <- b[b$item_type == "scored", ]
+  if (id == "CR") campi("Fine studio ore #campo() #h(1em) Inizio recupero ore #campo() #h(1em) Ritardo #campo() minuti (14–16)")
+  cat(start_text(id), "\n\n", sep = "")
+  top <- max(unlist(st$scoring$item_scores)); score <- punti(top)
+  # Il numero e l'ordine di somministrazione, quello dei punti di partenza. Se
+  # l'ID nel CSV e diverso (SP, RS), si aggiunge fra parentesi.
+  b <- b[order(as.integer(b$order)), ]; code <- sub("^..-SC-", "", b$item_id)
+  n <- ifelse(as.integer(code) == as.integer(b$order), b$order, paste0(b$order, " (", code, ")"))
+  if (id == "RS") {
+    typ_table(data.frame(n, b$prompt, ty(paste0("*A* ", b$option_a, " #h(0.5em) *B* ", b$option_b, " #h(0.5em) *C* ", b$option_c, " #h(0.5em) *D* ", b$option_d)), b$correct_answer, line, score), c("auto", "1fr", "1.1fr", "auto", "auto", "auto"), c("center", "left", "left", "center", "center", "center"), size = 8.5, header = c("Item (ID)", "Domanda", "Alternative da leggere", "Chiave", "Risposta", "Punti"))
+  } else if ("option_a" %in% names(b) && id != "CR") {
+    k <- length(grep("^option_[a-e]$", names(b)))
+    # Due colonne affiancate: gli item a scelta multipla occupano poco spazio.
+    half <- ceiling(nrow(b) / 2); cell <- function(v, i) ifelse(i <= nrow(b), v[i], "")
+    i <- seq_len(half); j <- i + half; resp <- rep(ty(paste0("#punti(", paste0("\"", LETTERS[1:k], "\"", collapse = ", "), ")")), nrow(b)); pt <- rep(score, nrow(b))
+    typ_table(data.frame(n[i], resp[i], b$correct_answer[i], pt[i], " ", cell(n, j), cell(resp, j), cell(b$correct_answer, j), cell(pt, j)), c("auto", "1fr", "auto", "auto", "0.6cm", "auto", "1fr", "auto", "auto"), rep("center", 9), size = 9, header = rep(c("Item", "Risposta", "Chiave", "Punti", "", "Item", "Risposta", "Chiave", "Punti"), 1), whole = TRUE)
+  } else if (id == "CR") {
+    typ_table(data.frame(n, b$cue, b$scoring_key, lunga, ty("corr. #h(0.5em) err. #h(0.5em) omesso"), ty("corr. #h(0.5em) err."), score), c("auto", "auto", "auto", "1fr", "auto", "auto", "auto"), c("center", "left", "left", "left", "center", "center", "center"), size = 9, header = c("Item", "Suggerimento", "Risposta", "Risposta data", "Richiamo", "Riconosc.", "Punti"), whole = TRUE)
+  } else if (id == "SM") {
+    block <- c(backward_repetition = "a ritroso", rule_based_reordering = "riordino", running_span = "ultime cifre")[b$microblock]
+    typ_table(data.frame(n, block, b$level, b$sequence, b$target, lunga, score), c("auto", "auto", "auto", "auto", "auto", "1fr", "auto"), c("center", "left", "center", "left", "left", "left", "center"), size = 9, header = c("Item", "Compito", "Livello", "Da leggere", "Risposta corretta", "Risposta data", "Punti"))
+  } else if (id == "PG") {
+    # Griglie con le posizioni numerate: si leggono piu in fretta delle sigle.
+    typ("#grid(columns: (1fr,) * 4, row-gutter: 9pt, column-gutter: 8pt, ", paste0("block(breakable: false, width: 100%, stroke: 0.4pt + luma(75%), inset: 5pt, grid(columns: (auto, 1fr), column-gutter: 5pt, align: horizon, image(\"", mapply(grid_svg, b$sequence, seq_along(b$sequence)), "\", width: 2.1cm), [*", n, "*\n\n#text(size: 7pt)[livello ", b$level, "]\n\n#punti(1, 0)]))", collapse = ", "), ")")
+  } else {
+    figure_of <- function(f, v, w) ty(paste0("#image(\"", mapply(f, v, seq_along(v)), "\", width: ", w, ")"))
+    prompt <- if (id == "MO") figure_of(mosaic_svg, b$target, "1.15cm") else if (id == "MP") b$route else b$prompt
+    wide <- id %in% c("SP", "CS", "QS")
+    typ_table(data.frame(n, prompt, if (wide) " " else if (id == "MP") lunga else line, score), c("auto", if (id %in% c("CS", "QS")) "8cm" else if (wide) "5.5cm" else if (id == "MP") "auto" else "1fr", if (wide || id == "MP") "1fr" else "4cm", "auto"), c("center", "left", "left", "center"), size = 9, whole = id %in% c("MO", "MP", "PG"), header = c(if (id == "SP") "Item (ID)" else "Item", if (id %in% c("PG", "MO", "MP")) "Risposta corretta" else "Domanda", if (id == "MO") "Tempo" else "Risposta", "Punti"), pad = c(SP = 7, CS = 11, QS = 4.5, MO = 3, MP = 6)[[id]])
+  }
+  typ("#align(right, block(above: 0.5em, below: 1em, fill: crema, stroke: 0.5pt + sabbia, inset: (x: 8pt, y: 5pt))[*Grezzo ", id, "* #h(0.4em) #campo() / ", st$scoring$raw_max, "])")
+}
+```

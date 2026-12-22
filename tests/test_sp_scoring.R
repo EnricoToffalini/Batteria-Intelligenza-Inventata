@@ -1,4 +1,4 @@
-source(file.path(root, "R", "scoring", "SP.R"), local = TRUE)
+source(file.path(root, "R", "score_SP.R"), local = TRUE)
 
 # Un quattordicenne parte dall'item 7. Con tutte risposte piene non inverte.
 high <- route_sp(rep(2, 18), age_months = 168, root = root)
@@ -56,7 +56,7 @@ stopifnot(!missing$valid, is.na(missing$raw_score))
 
 # Il modulo per studenti deve seguire gli stessi ID e lo stesso ordine.
 form <- utils::read.csv(
-  file.path(root, "materials", "record_forms", "SP_record_form.csv"),
+  file.path(root, "data", "record_forms", "SP_record_form.csv"),
   stringsAsFactors = FALSE,
   check.names = FALSE
 )

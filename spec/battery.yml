@@ -8,7 +8,7 @@ age_range_months:
   min: 72
   max: 263
 age_range_label: "6;0–21;11"
-legacy_specification: "_BII - Batteria Intelligenza Inventata.md"
+legacy_specification: "spec/BII_specifica_originale.md"
 n_subtests: 15
 subtest_order: [SP, RS, CS, MR, RR, QS, MO, RP, MP, SM, PG, CL, SS, CR, DM]
 roles:

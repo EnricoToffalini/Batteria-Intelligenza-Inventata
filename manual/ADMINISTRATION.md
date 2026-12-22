@@ -1,56 +1,54 @@
-# Manuale di somministrazione — sezioni disponibili
+# Manuale di somministrazione
 
 > Materiale didattico, non clinico. Le procedure sono plausibili ma non
 > validate empiricamente.
 
-Otto subtest su quindici hanno una sezione completa. CL e SS hanno già una
-procedura a tempo e un modulo di registrazione, ma non ancora stimoli
-definitivi, e quindi non si somministrano. MR, MO, RP, MP e DM non hanno ancora
-item.
+I quindici subtest hanno materiali completi in bozza. I libretti da stampare sono
+in `stampa/`, i moduli in `data/record_forms/`, le chiavi e le
+rubriche in `items/rubrics/`.
 
 | Subtest | Ruolo | Come si somministra |
 |---|---|---|
 | [SP](#sp--significato-delle-parole) | core | per item, inversione uno alla volta |
 | [RS](#rs--relazioni-semantiche) | core | per item, inversione a blocchi di tre |
-| [RR](#rr--ragionamento-per-regole) | core | per item, inversione uno alla volta |
-| [CR](#cr--coppie-da-ricordare) | core | insieme fisso, in due momenti separati |
-| [SM](#sm--sequenze-e-manipolazione) | core | per livelli, tre microblocchi indipendenti |
 | [CS](#cs--conoscenza-sociale) | supplementare | per item, finestra iniziale di due |
+| [MR](#mr--matrici-di-regole) | core | per item, cinque alternative |
+| [RR](#rr--ragionamento-per-regole) | core | per item, inversione uno alla volta |
 | [QS](#qs--quantità-e-strategie) | supplementare | per item, finestra iniziale di due |
-| [PG](#pg--posizioni-su-griglia) | completion | per livelli, griglia 4×4 |
+| [MO](#mo--mosaici) | core | per item, con tasselli |
+| [RP](#rp--rotazioni-e-prospettive) | core | per item, quattro alternative |
+| [MP](#mp--mappe-e-percorsi) | supplementare | per item, solo da 9;0 anni |
+| [SM](#sm--sequenze-e-manipolazione) | core | per livelli, tre microblocchi indipendenti |
+| [PG](#pg--posizioni-su-griglia) | completamento | per livelli, griglia 4×4 |
+| [CL](#cl--confronti-lampo) | core | foglio a tempo, 2 minuti |
+| [SS](#ss--scansione-selettiva) | completamento | foglio a tempo, 1 minuto e 30 |
+| [CR](#cr--coppie-da-ricordare) | core | insieme fisso, in due momenti separati |
+| [DM](#dm--disegni-in-memoria) | completamento | insieme fisso, in due momenti separati |
 
-Le **regole comuni** qui sotto valgono per SP, RS, RR, CS e QS. CR, SM e PG
-hanno procedure proprie, descritte nelle rispettive sezioni.
-
-> **Né il QI totale né il QI rapido sono ancora calcolabili.** Il QI totale
-> richiede nove subtest core e ne sono pronti cinque; il QI rapido richiede MR,
-> che non ha ancora item. Non presentare punteggi compositi come completi.
+Le **regole comuni** qui sotto valgono per SP, RS, CS, MR, RR, QS, MO, RP e MP.
+Gli altri subtest hanno procedure proprie, descritte nelle rispettive sezioni.
 
 ## Ordine di somministrazione
 
-L'ordine è fissato in `spec/battery.yml` (`administration.sequences`). Con la
-batteria incompleta si somministrano i subtest disponibili **nello stesso
-ordine**, saltando quelli non ancora pronti. Un subtest non si sposta per
-riempire un vuoto: l'ordine fa parte delle condizioni di somministrazione.
+L'ordine fa parte
+delle condizioni di somministrazione: non si cambia per comodità.
 
-| Sequenza | Ordine previsto dalla spec | Oggi disponibili |
-|---|---|---|
-| QI rapido | MR, SP, RR, RS | SP, RR, RS |
-| QI totale | MR, SP, RR, RS, MO, SM, CR studio, RP, CL, F15_V se serve, CR recupero | SP, RR, RS, SM, CR studio, CR recupero |
-| Indici completi, dopo il QI totale | DM studio, CS, SS, F15_A se serve, DM recupero, QS, PG, MP | CS, QS, PG |
+| Sequenza | Ordine |
+|---|---|
+| QI rapido | MR, SP, RR, RS |
+| QI totale | MR, SP, RR, RS, MO, SM, CR studio, RP, CL, F15_V se serve, CR recupero |
+| Indici completi, dopo il QI totale | DM studio, CS, SS, F15_A se serve, DM recupero, QS, PG, MP |
 
-> **Intervallo CR con la batteria attuale.** Fra lo studio e il recupero di CR
-> la spec prevede RP, CL e, se serve, il filler visivo `F15_V`. Nessuno dei tre
-> esiste ancora, quindi l'intervallo di 15 minuti non può essere riempito come
-> previsto. Per decisione (vedi `docs/decisions/0007`), finché RP e CL non
-> esistono CR si usa solo in esercitazione: chi conduce annota in `notes` come
-> ha riempito l'intervallo, e il punteggio non è confrontabile con quello della
-> procedura prevista.
+I due intervalli di 15 minuti si riempiono con i subtest previsti. Se manca
+tempo si usa il filler, che non si corregge: `F15_V`
+(`stampa/filler_F15_V.pdf`) prima del recupero di CR, `F15_A` (frasi
+nella sezione DM) prima del recupero di DM.
 
 Durate previste dalla spec, utili per pianificare la seduta:
 
 | Subtest | Minuti previsti |
 |---|---|
+| MR | 8–12 |
 | SP | 8–12 |
 | RS | 8–10 |
 | RR | 8–10 |
@@ -58,12 +56,17 @@ Durate previste dalla spec, utili per pianificare la seduta:
 | QS | 10–12 |
 | SM | 10–12 |
 | PG | 6–8 |
+| MO | 10–12 |
+| RP | 8–10 |
+| MP | 8–10 |
+| CL | 2 |
+| SS | 1.5 |
 | CR | studio 1, intervallo 15, recupero 3–4 |
+| DM | studio 1–2, intervallo 15, recupero 3–4 |
 
 ## Regole comuni ai subtest adattivi per item
 
-Le procedure sotto sono uguali per SP, RS, RR, CS e QS, e valgono per ogni subtest con
-`route_type: adaptive_items`. Cambiano solo i numeri, che ogni sezione riporta.
+Le procedure sotto valgono per ogni subtest con `route_type: adaptive_items`. Cambiano solo i numeri, che ogni sezione riporta.
 
 1. **Punto di partenza.** Si sceglie in base all'età in mesi. Non si parte mai
    dall'item 1 «per sicurezza» quando la tabella indica un item più avanti.
@@ -79,10 +82,19 @@ Le procedure sotto sono uguali per SP, RS, RR, CS e QS, e valgono per ogni subte
    non ancora somministrato.
 6. **Interruzione.** Si interrompe dopo la serie di zeri prevista dal subtest.
    Gli item successivi ricevono 0 punti inferiti.
-7. **Stati.** Si registra sempre uno stato, mai una cella vuota:
-   `administered`, `omitted`, `below_basal`, `above_ceiling`,
-   `external_missing`, `invalidated`. Gli ultimi due non sono errori: in loro
-   presenza il totale del subtest non viene calcolato automaticamente.
+7. **Stati.** Si registra sempre uno stato, mai una cella vuota.
+
+| Stato | Quando | Punti |
+|---|---|---|
+| `administered` | risposta osservata | quelli ottenuti |
+| `omitted` | item presentato, nessuna risposta | 0 |
+| `below_basal` | non somministrato, sotto il basale | pieni, inferiti |
+| `above_ceiling` | non somministrato, dopo l'interruzione | 0, inferiti |
+| `external_missing` | non somministrato per un motivo esterno | dato mancante |
+| `invalidated` | item compromesso | dato mancante |
+
+Gli ultimi due non sono errori: se sono presenti, il totale del subtest non si
+calcola.
 
 ## Interruzioni ed errori procedurali (tutti i subtest)
 
@@ -116,7 +128,9 @@ sottostimerebbe la prestazione.
 
 - elenco degli item in `items/source/SP.csv`;
 - rubriche in `items/rubrics/SP.md`;
-- record form `materials/record_forms/SP_record_form.csv`;
+- figura di appoggio per il primo item di prova, nel libretto degli stimoli: si
+  mostra solo se la persona non capisce la consegna;
+- record form `data/record_forms/SP_record_form.csv`;
 - cronometro facoltativo per annotare la durata totale, senza bonus di tempo.
 
 ## Istruzione
@@ -170,17 +184,7 @@ applicare la regola di interruzione mentre si procede a ritroso.
 
 ## Registrazione e scoring
 
-Usare uno dei seguenti stati senza confonderli:
-
-- `administered`: risposta osservata, con punteggio 0/1/2;
-- `omitted`: item presentato ma senza risposta, punteggio 0;
-- `below_basal`: non somministrato sotto basale, 2 punti inferiti;
-- `above_ceiling`: non somministrato sopra ceiling, 0 punti inferiti;
-- `external_missing`: non somministrato per motivo esterno, dato mancante;
-- `invalidated`: item invalidato, dato mancante.
-
-In presenza di `external_missing` o `invalidated`, il totale SP non viene
-calcolato automaticamente. Il range grezzo valido è 0–36.
+Usare gli stati elencati nelle regole comuni. Il range grezzo valido è 0–36.
 
 # RS — Relazioni Semantiche
 
@@ -188,7 +192,7 @@ calcolato automaticamente. Il range grezzo valido è 0–36.
 
 - elenco degli item in `items/source/RS.csv`;
 - istruzione, chiave e casi particolari in `items/rubrics/RS.md`;
-- record form `materials/record_forms/RS_record_form.csv`;
+- record form `data/record_forms/RS_record_form.csv`;
 - nessun materiale visivo: RS è interamente orale.
 
 ## Istruzione
@@ -245,7 +249,7 @@ si annota in `notes` anche quando il punteggio è 0.
 Per controllare il punteggio da R, dalla root del repository:
 
 ```r
-source("R/scoring/administer.R")
+source("R/administer.R")
 record <- read.csv("percorso/del/record_RS.csv", stringsAsFactors = FALSE)
 risultato <- score_subtest_record("RS", record)
 risultato$raw_score
@@ -266,7 +270,7 @@ somministrazione con inversione.
 - elenco degli item in `items/source/RR.csv`;
 - vocabolario dei simboli, notazione, istruzione e chiave in
   `items/rubrics/RR.md`;
-- record form `materials/record_forms/RR_record_form.csv`;
+- record form `data/record_forms/RR_record_form.csv`;
 - le sequenze di figure vanno **mostrate stampate**, non descritte a voce: la
   consegna si legge, le figure si guardano.
 
@@ -320,7 +324,7 @@ regola** e ha comunque scelto male: è un'informazione qualitativa utile in aula
 e distingue un errore di ragionamento da un fraintendimento della consegna.
 
 ```r
-source("R/scoring/administer.R")
+source("R/administer.R")
 record <- read.csv("percorso/del/record_RR.csv", stringsAsFactors = FALSE)
 risultato <- score_subtest_record("RR", record)
 risultato$raw_score
@@ -335,7 +339,7 @@ somministra solo se serve il quadro completo degli indici.
 
 - elenco degli item in `items/source/CS.csv`;
 - rubriche item per item in `items/rubrics/CS.md`;
-- record form `materials/record_forms/CS_record_form.csv`;
+- record form `data/record_forms/CS_record_form.csv`;
 - nessun materiale visivo: CS è interamente orale.
 
 ## Istruzione
@@ -398,7 +402,7 @@ scolarizzazione, più di quanto sia desiderabile per un subtest fluido.
 
 - elenco degli item in `items/source/QS.csv`;
 - rubriche item per item in `items/rubrics/QS.md`;
-- record form `materials/record_forms/QS_record_form.csv`;
+- record form `data/record_forms/QS_record_form.csv`;
 - **un foglio bianco e una matita** per i calcoli della persona esaminata;
 - nessuna calcolatrice.
 
@@ -468,10 +472,9 @@ CR si somministra **in due momenti separati**, con altri subtest in mezzo.
 ## Materiali
 
 - coppie, chiave e ordine di lettura in `items/rubrics/CR.md`;
-- record form `materials/record_forms/CR_record_form.csv`;
+- record form `data/record_forms/CR_record_form.csv`;
 - **un orologio o cronometro** per misurare i 15 minuti di intervallo;
-- il filler visivo `F15_V` se la sequenza di subtest si esaurisce prima (non
-  ancora disponibile: vedi «Ordine di somministrazione»).
+- il filler visivo `F15_V` se la sequenza di subtest si esaurisce prima.
 
 ## La regola da non violare
 
@@ -540,7 +543,7 @@ coppia: indica che la lista è stata appresa ma non l'associazione, e in aula è
 l'osservazione qualitativa più interessante del subtest.
 
 ```r
-source("R/scoring/administer.R")
+source("R/administer.R")
 record <- read.csv("percorso/del/record_CR.csv", stringsAsFactors = FALSE)
 risultato <- score_subtest_record("CR", record)
 risultato$raw_score
@@ -549,7 +552,7 @@ risultato$warnings   # segnala ritardo fuori finestra o non registrato
 
 # PG — Posizioni su Griglia
 
-PG è **completion**: completa qML insieme a SM ma non entra nel QI totale.
+PG è **di completamento**: completa qML insieme a SM ma non entra nel QI totale.
 
 PG non segue le regole comuni dei subtest adattivi per item: si somministra
 **per livelli di lunghezza**, con due prove per livello.
@@ -558,7 +561,7 @@ PG non segue le regole comuni dei subtest adattivi per item: si somministra
 
 - una **griglia 4×4 stampata con celle vuote e identiche**, senza etichette;
 - sequenze, notazione e chiave in `items/rubrics/PG.md`;
-- record form `materials/record_forms/PG_record_form.csv`.
+- record form `data/record_forms/PG_record_form.csv`.
 
 > **Non mostrare una griglia con le etichette delle caselle.** Le etichette
 > permettono di ripetere la sequenza a parole e trasformano una prova
@@ -594,7 +597,7 @@ Si somministrano **sempre entrambe le prove** del livello, poi si decide:
 | entrambe sbagliate salendo | si **interrompe**; i livelli successivi ricevono 0 |
 
 Scendendo non si applica la regola di interruzione. Se si arriva al livello 2
-senza trovare un livello con entrambe le prove corrette, non si infersice nulla
+senza trovare un livello con entrambe le prove corrette, non si inferisce nulla
 sotto.
 
 ## Registrazione e scoring
@@ -610,7 +613,7 @@ l'informazione qualitativa più utile del subtest e non si ricostruisce dal
 punteggio.
 
 ```r
-source("R/scoring/administer.R")
+source("R/administer.R")
 record <- read.csv("percorso/del/record_PG.csv", stringsAsFactors = FALSE)
 risultato <- score_subtest_record("PG", record)
 risultato$raw_score
@@ -630,7 +633,7 @@ proprio ceiling, prima di passare al successivo.
 
 - nessun materiale oltre alla voce: SM è interamente uditivo-verbale;
 - sequenze, istruzioni e chiave in `items/rubrics/SM.md`;
-- record form `materials/record_forms/SM_record_form.csv`;
+- record form `data/record_forms/SM_record_form.csv`;
 - **un ambiente silenzioso**, senza distrazioni acustiche.
 
 ## I tre microblocchi, nell'ordine di somministrazione
@@ -690,8 +693,261 @@ cifre finali si chiederanno: non è un'informazione da indovinare, fa parte
 della consegna.
 
 ```r
-source("R/scoring/administer.R")
+source("R/administer.R")
 record <- read.csv("percorso/del/record_SM.csv", stringsAsFactors = FALSE)
 risultato <- score_subtest_record("SM", record)
 risultato$raw_score
 ```
+
+# MR — Matrici di Regole
+
+MR è **core** ed è il primo subtest della batteria: conviene prendersi il tempo
+per mettere la persona a proprio agio.
+
+## Materiali
+
+- libretto degli stimoli, sezione MR;
+- istruzione e chiave in `items/rubrics/MR.md`;
+- record form `data/record_forms/MR_record_form.csv`.
+
+## Istruzione
+
+Leggere l'istruzione della rubrica e somministrare i due item di prova,
+spiegando la regola se la risposta è sbagliata. Negli item scored non si dà
+feedback e non si descrivono le figure a parole.
+
+## Punto di partenza
+
+| Età | Primo item scored |
+|---|---|
+| 6;0–8;11 | 1 |
+| 9;0–12;11 | 5 |
+| 13;0–21;11 | 9 |
+
+Somministrare inizialmente tre item consecutivi.
+
+## Inversione e basale
+
+Se nei primi tre item si ottengono meno di 2 risposte corrette, procedere a
+ritroso un item alla volta. Il basale è raggiunto quando tre item consecutivi
+sono tutti corretti; gli item precedenti ricevono 1 punto inferito.
+
+## Interruzione
+
+Interrompere dopo tre item consecutivi con punteggio 0 nella progressione in
+avanti, mai mentre si procede a ritroso.
+
+## Registrazione e scoring
+
+Range grezzo 0–24. Trascrivere in `response` la lettera scelta: serve per
+analizzare i distrattori.
+
+# MO — Mosaici
+
+MO è **core**. È l'unico subtest con materiale da manipolare.
+
+## Materiali
+
+- libretto degli stimoli, sezione MO;
+- 48 tasselli da `stampa/tasselli_MO.pdf` (16 neri, 16 bianchi, 16
+  divisi in diagonale), incollati su cartoncino e ritagliati;
+- cronometro; chiave in `items/rubrics/MO.md`;
+- record form `data/record_forms/MO_record_form.csv`.
+
+## Istruzione
+
+Mostrare i tre tipi di tassello e leggere l'istruzione della rubrica. Con chi
+parte dall'item 1 si fa prima la dimostrazione. Fra un item e l'altro i
+tasselli si rimescolano. Il tempo indicativo è di 60, 120 o 180 secondi secondo
+il numero di tasselli; non toglie punti.
+
+## Punto di partenza
+
+| Età | Primo item scored |
+|---|---|
+| 6;0–8;11 | 1 |
+| 9;0–12;11 | 4 |
+| 13;0–21;11 | 7 |
+
+Somministrare inizialmente **due** item consecutivi.
+
+## Inversione e basale
+
+Se nei primi due item si ottengono meno di 2 punti su 4, procedere a ritroso un
+item alla volta. Il basale è raggiunto quando due item consecutivi ricevono 2
+punti ciascuno; gli item precedenti ricevono 2 punti inferiti.
+
+## Interruzione
+
+Interrompere dopo tre item consecutivi con punteggio 0 nella progressione in
+avanti, mai mentre si procede a ritroso.
+
+## Registrazione e scoring
+
+Range grezzo 0–32. 2 = figura identica, 1 = un solo tassello sbagliato, 0 = due o
+più. Annotare in `notes` il tempo e, se utile, la costruzione prodotta.
+
+# RP — Rotazioni e Prospettive
+
+RP è **core** e si somministra durante l'intervallo di CR.
+
+## Materiali
+
+- libretto degli stimoli, sezione RP;
+- istruzioni e chiave in `items/rubrics/RP.md`;
+- record form `data/record_forms/RP_record_form.csv`.
+
+## Istruzione
+
+Leggere l'istruzione e i due item di prova. Dall'item 11 le domande sono di due
+tipi: leggere ogni volta la consegna giusta. Il libretto resta fermo: non si
+ruota né lo ruota la persona.
+
+## Punto di partenza
+
+| Età | Primo item scored |
+|---|---|
+| 6;0–8;11 | 1 |
+| 9;0–12;11 | 4 |
+| 13;0–21;11 | 7 |
+
+Somministrare inizialmente tre item consecutivi.
+
+## Inversione e basale
+
+Se nei primi tre item si ottengono meno di 2 risposte corrette, procedere a
+ritroso un item alla volta. Il basale è raggiunto quando tre item consecutivi
+sono tutti corretti; gli item precedenti ricevono 1 punto inferito.
+
+## Interruzione
+
+Interrompere dopo tre item consecutivi con punteggio 0 nella progressione in
+avanti, mai mentre si procede a ritroso.
+
+## Registrazione e scoring
+
+Range grezzo 0–20. Trascrivere la lettera scelta in `response`.
+
+# MP — Mappe e Percorsi
+
+MP è **supplementare** e si somministra **solo da 9;0 anni**. Non entra nel QI
+totale.
+
+## Materiali
+
+- mappe in `stampa/fogli_MP.pdf`, una copia per persona;
+- matita e gomma; soluzioni in `stampa/griglie_correzione.pdf`;
+- criterio in `items/rubrics/MP.md`;
+- record form `data/record_forms/MP_record_form.csv`.
+
+## Istruzione
+
+Leggere l'istruzione e svolgere l'item di prova. Prima di ogni mappa leggere il
+testo stampato. Dopo circa due minuti si invita a concludere.
+
+## Punto di partenza
+
+| Età | Primo item scored |
+|---|---|
+| 9;0–12;11 | 1 |
+| 13;0–21;11 | 3 |
+
+Somministrare inizialmente **due** item consecutivi.
+
+## Inversione e basale
+
+Se nei primi due item si ottengono meno di 2 punti su 4, procedere a ritroso un
+item alla volta. Il basale è raggiunto quando due item consecutivi ricevono 2
+punti ciascuno; gli item precedenti ricevono 2 punti inferiti.
+
+## Interruzione
+
+Interrompere dopo tre item consecutivi con punteggio 0 nella progressione in
+avanti, mai mentre si procede a ritroso.
+
+## Registrazione e scoring
+
+Range grezzo 0–20. 2 = percorso più corto e corretto; 1 = corretto ma più lungo,
+oppure con una sola violazione; 0 = altro. I fogli si conservano senza nome,
+solo con il codice.
+
+# CL — Confronti Lampo
+
+CL è **core**. È un foglio a tempo: si registrano conteggi, non singoli item.
+
+## Materiali
+
+- `stampa/foglio_CL.pdf` (prova e foglio principale), penna, cronometro;
+- griglia `stampa/griglia_correzione_CL.pdf`;
+- istruzione in `items/rubrics/tempo_e_memoria.md`;
+- record form `data/record_forms/CL_record_form.csv`.
+
+## Procedura
+
+Svolgere le 10 righe di prova correggendo gli errori. Poi dare il via e fermare
+dopo **2 minuti esatti**. Se la persona salta righe si dice una volta «Non
+saltarne». Annotare la durata effettiva in `actual_time_minutes`.
+
+## Registrazione e scoring
+
+Contare `correct`, `errors` e `omissions` (solo righe saltate prima dell'ultima
+fatta). Punteggio = corrette − errori, mai sotto 0. Range grezzo 0–100.
+
+# SS — Scansione Selettiva
+
+SS è **di completamento**: completa qVE insieme a CL e non entra nel QI totale.
+
+## Materiali
+
+- `stampa/foglio_SS.pdf` (prova e foglio principale), penna, cronometro;
+- chiave in `stampa/griglie_correzione.pdf`;
+- istruzione in `items/rubrics/tempo_e_memoria.md`;
+- record form `data/record_forms/SS_record_form.csv`.
+
+## Procedura
+
+Svolgere le due righe di prova. Poi dare il via e fermare dopo **1 minuto e 30
+secondi**. Si lavora riga per riga, da sinistra a destra. Annotare la durata in
+`actual_time_minutes`.
+
+## Registrazione e scoring
+
+Contare `hits`, `false_alarms` e `omissions` (bersagli saltati prima dell'ultimo
+segno). Punteggio = bersagli − falsi allarmi, mai sotto 0. Range grezzo 0–100.
+
+# DM — Disegni in Memoria
+
+DM è **di completamento**: completa qAR insieme a CR e non entra nel QI totale.
+
+## Materiali
+
+- libretto degli stimoli, sezioni DM (studio e riconoscimento);
+- cronometro; istruzioni in `items/rubrics/tempo_e_memoria.md`;
+- record form `data/record_forms/DM_record_form.csv`.
+
+## Fase 1 — studio
+
+Mostrare la tavola per 35 secondi, coprirla per 5, mostrarla per altri 35. Non
+si chiede nessun richiamo immediato e non si nominano le figure.
+
+## Intervallo — 15 minuti
+
+Proseguire con CS e SS. Se il cronometro segna meno di 14 minuti si usa il
+filler uditivo `F15_A`: si leggono le frasi e la persona risponde sì o no. Non
+si corregge.
+
+> I gatti hanno quattro zampe. La neve è calda. Un treno corre sui binari. Le
+> pietre galleggiano. Di notte c'è meno luce. Il pane si mangia. Le biciclette
+> volano. Un'ora è più lunga di un minuto. I pesci vivono nell'acqua. Il
+> ghiaccio è liquido. Una porta si può chiudere. Gli alberi camminano.
+
+## Fase 2 — riconoscimento (3–4 minuti)
+
+Registrare il ritardo in `delay_minutes` (finestra 14–16) e mostrare la tavola
+con 16 disegni. La persona ne indica al massimo otto.
+
+## Registrazione e scoring
+
+Contare `hits` e `false_alarms`. Punteggio = bersagli − falsi allarmi, mai sotto
+0. Range grezzo 0–8. I bersagli sono elencati in
+`stampa/griglie_correzione.pdf`.

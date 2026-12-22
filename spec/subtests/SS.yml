@@ -18,15 +18,18 @@ stimulus_composition:
   target_token: circle_vertical
   target_count: 100
   distractor_counts:
-    circle_horizontal: 20
+    circle_horizontal: 40
     square_vertical: 20
-    square_horizontal: 20
+    square_horizontal: 10
     triangle_vertical: 20
-    triangle_horizontal: 20
+    triangle_horizontal: 10
 item_ordering: fixed_matrix
 n_scored_items: 100
 n_practice_items: 1
 stimulus_count: 200
+stimulus_source:
+  path: items/source/SS.csv
+  status: complete_draft
 scoring:
   type: derived_from_response_components
   raw_min: 0
@@ -40,5 +43,5 @@ scoring:
     - type: sum_lte
       components: [hits, omissions]
       max_from: stimulus_composition.target_count
-timing: {planned_minutes: [2, 3]}
+timing: {fixed_minutes: 1.5}
 administration: {route_type: fixed_time, basal: null, ceiling: null}

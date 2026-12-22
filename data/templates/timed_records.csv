@@ -1,1 +1,1 @@
-subject_id,age_months,subtest,correct,errors,omissions,hits,false_alarms,actual_time_minutes,procedure_notes
+subject_id,age_months,subtest,correct,errors,omissions,hits,false_alarms,actual_time_minutes,delay_minutes,procedure_notes

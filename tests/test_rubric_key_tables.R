@@ -18,8 +18,8 @@
 # discorsive (per esempio "D1 → A1" invece di "D1 A1") che non si prestano al
 # confronto letterale, e non determinano il punteggio.
 
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 
 spec <- read_bii_spec(root)
 banked <- subtests_with_item_bank(root, spec)

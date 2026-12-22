@@ -1,4 +1,4 @@
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 spec <- read_bii_spec(root)
 subtests <- spec_subtest_table(spec)
 
@@ -21,19 +21,18 @@ stopifnot(
   )
 )
 
-# The legacy conversion table remains derived, but until its item-level rebuild
-# it must at least cover the exact IDs and raw-score range declared by spec.
-norm_file <- file.path(root, "norms_BII", "tasks_conversion_tables_grezzo_to_PP_by_ageband_OFFICIAL.csv")
+# Le norme simulate coprono gli ID e i range grezzi dichiarati dalla spec.
+norm_file <- file.path(root, "norms_BII", "norme_subtest_SIMULATE.csv")
 norms <- utils::read.csv(norm_file, stringsAsFactors = FALSE, check.names = FALSE)
 for (i in seq_len(nrow(subtests))) {
   row <- subtests[i, ]
   observed <- norms$grezzo[norms$task == row$id]
   if (!identical(range(observed), c(row$raw_min, row$raw_max))) {
-    stop(row$id, ": range nella tabella legacy incoerente con spec.")
+    stop(row$id, ": range nelle norme simulate incoerente con spec.")
   }
 }
 
-index_norm_file <- file.path(root, "norms_BII", "indices_conversion_tables_sommaPP_to_SS_by_agegroup.csv")
+index_norm_file <- file.path(root, "norms_BII", "norme_indici_SIMULATE.csv")
 index_norms <- utils::read.csv(index_norm_file, stringsAsFactors = FALSE, check.names = FALSE)
 norming_scores <- c(spec$battery$indices, spec$battery$quotients)
 for (score_id in names(norming_scores)) {
@@ -45,7 +44,7 @@ for (score_id in names(norming_scores)) {
   observed <- index_norms$sommaPP[index_norms$indice == score_id]
   expected <- c(length(components), 19L * length(components))
   if (!identical(range(observed), expected)) {
-    stop(score_id, ": range sommaPP legacy incoerente con la composizione in spec.")
+    stop(score_id, ": range sommaPP incoerente con la composizione in spec.")
   }
 }
 

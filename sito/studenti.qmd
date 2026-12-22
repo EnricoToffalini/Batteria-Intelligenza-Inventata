@@ -1,0 +1,24 @@
+---
+title: "Per gli studenti"
+subtitle: "Che cosa resta da fare e come si comincia"
+---
+
+```{r}
+#| output: asis
+# Il testo e quello di LAVORI_STUDENTI.md, senza il titolo e con i titoli allineati.
+x <- readLines(file.path("..", "LAVORI_STUDENTI.md"), encoding = "UTF-8", warn = FALSE)
+cat(x[-1], sep = "\n")
+```
+
+## Come si cambia un item
+
+1. Si scarica il [repository](https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata) e si aprono i file con R o RStudio.
+2. Si modifica la riga dell'item in `items/source/<ID>.csv` e, se serve, la rubrica in `items/rubrics/`.
+3. Si rigenera tutto e si controlla:
+
+```powershell
+Rscript R/rebuild_all.R
+Rscript tests/run_all.R
+```
+
+Anche le figure sono scritte nei CSV, con codici brevi: `cerchio.n.s` è un cerchio nero piccolo. La spiegazione completa è in [ITEM_SCHEMA.md](https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata/blob/main/items/ITEM_SCHEMA.md).

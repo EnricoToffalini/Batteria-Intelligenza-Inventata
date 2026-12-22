@@ -1,6 +1,6 @@
 # La specifica narrativa legacy non deve contraddire spec/.
 #
-# `_BII - Batteria Intelligenza Inventata.md` e documentazione sincronizzata,
+# `spec/BII_specifica_originale.md` e documentazione sincronizzata,
 # non una seconda fonte di verita (vedi AGENTS.md e decision record 0001). In
 # pratica pero e prosa lunga che nessuno rilegge quando cambia un valore nella
 # spec, e i due possono divergere senza che niente lo segnali: e successo con
@@ -11,10 +11,10 @@
 # strutturata e confrontabile: il range del punteggio grezzo dichiarato nei
 # blocchi "Parametri di somministrazione". Non pretende di validare la prosa.
 
-source(file.path(root, "R", "spec", "load_spec.R"), local = TRUE)
+source(file.path(root, "R", "load_spec.R"), local = TRUE)
 
 spec <- read_bii_spec(root)
-legacy_path <- file.path(root, "_BII - Batteria Intelligenza Inventata.md")
+legacy_path <- file.path(root, "spec/BII_specifica_originale.md")
 lines <- readLines(legacy_path, encoding = "UTF-8", warn = FALSE)
 
 # L'ID del subtest compare fra parentesi quadre nell'intestazione di sezione,

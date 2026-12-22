@@ -1,4 +1,4 @@
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
 
 pg <- load_item_bank("PG", root)
 items <- pg$items
@@ -156,7 +156,7 @@ record$item_score[1] <- NA
 stopifnot(!score_subtest_record("PG", record, root)$valid)
 
 form <- utils::read.csv(
-  file.path(root, "materials", "record_forms", "PG_record_form.csv"),
+  file.path(root, "data", "record_forms", "PG_record_form.csv"),
   stringsAsFactors = FALSE, check.names = FALSE
 )
 stopifnot(identical(form[form$item_type == "scored", "item_id"], items$item_id))

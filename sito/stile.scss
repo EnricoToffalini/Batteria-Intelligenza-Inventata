@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+// Stessa identita di manual/stile.typ: cambiare i colori in tutti e due.
+$verde: #0b5c55;
+$sabbia: #dcbb90;
+$crema: #f8f3ea;
+$verde-chiaro: #e6f0ee;
+$grigio: #595959;
+
+$font-family-sans-serif: "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+$font-family-serif: "Libertinus Serif", "Linux Libertine", Georgia, serif;
+$font-family-base: $font-family-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 700;
+$headings-color: $verde;
+$primary: $verde;
+$link-color: $verde;
+$body-color: #222;
+$font-size-root: 18px;
+$line-height-base: 1.55;
+$navbar-bg: $verde;
+$navbar-fg: rgba(255, 255, 255, .88);
+$navbar-hl: #fff;
+$footer-bg: #fff;
+$footer-fg: $grigio;
+$code-color: $verde;
+$code-bg: $crema;
+$border-radius: 3px;
+
+/*-- scss:rules --*/
+@font-face { font-family: "Libertinus Serif"; src: url("font/LibertinusSerif-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("font/LibertinusSerif-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("font/LibertinusSerif-Italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+::selection { background: $sabbia; }
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid $sabbia; outline-offset: 2px; }
+
+#quarto-header .navbar { font-family: $font-family-sans-serif; font-size: .88rem; box-shadow: none; }
+.navbar-brand .navbar-title { font-weight: 700; font-size: 1.25rem; }
+.navbar-nav .nav-link.active { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: $sabbia; }
+.nav-footer { font-family: $font-family-sans-serif; font-size: .75rem; border-top: 2px solid $sabbia; }
+.sidebar nav[role="doc-toc"] { font-family: $font-family-sans-serif; }
+
+// Titoli come i capitoli e i paragrafi del manuale.
+h1.title { font-size: 1.9rem; border-bottom: 2px solid $verde; padding-bottom: .3rem; }
+.quarto-title .subtitle, #title-block-header .subtitle { color: $grigio; font-family: $font-family-sans-serif; font-size: 1rem; font-weight: 400; }
+h2 { font-size: 1.3rem; border-bottom: 1px solid $sabbia; padding-bottom: .25rem; margin-top: 2.2rem; }
+h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+
+.avviso { background: $crema; border-left: 5px solid $verde; padding: .8rem 1.1rem; margin: 1.3rem 0;
+  p { margin: 0; }
+  .avviso-titolo { font-family: $font-family-sans-serif; font-weight: 700; font-size: .92rem; color: $verde; margin-bottom: .2rem; } }
+
+div.sourceCode { background: $crema; border-left: 3px solid $sabbia; }
+
+// Tabelle: testata verde chiara, filetti sottili, riga verde in fondo.
+.table { font-size: .9rem; margin-bottom: 1.3rem !important; font-variant-numeric: tabular-nums; border-bottom: 2px solid $verde;
+  > thead > tr > th { font-family: $font-family-sans-serif; font-size: .8rem; color: $verde; background: $verde-chiaro; border-bottom: 0; }
+  > :not(caption) > * > * { padding: .28rem .5rem; }
+  > tbody > tr > td { border-bottom: 1px solid #dcdcdc; vertical-align: middle; }
+  > tbody { border-top: 0; } }
+.tabella { overflow-x: auto; }
+
+figure.figura { margin: 1.4rem 0;
+  img { width: 100%; }
+  figcaption { font-family: $font-family-sans-serif; font-size: .78rem; color: $grigio; margin-top: .4rem; } }
+
+// Apertura della pagina iniziale.
+.apertura { display: grid; grid-template-columns: 1fr 240px; gap: 2.5rem; align-items: center; margin: 1.2rem 0 1.6rem;
+  .sigla { font-family: $font-family-sans-serif; font-weight: 700; font-size: 4.2rem; line-height: 1; color: $verde; margin: 0; }
+  h1 { font-size: 1.6rem; margin: .3rem 0 0; }
+  h1::after { content: ""; display: block; width: 90px; border-bottom: 4px solid $sabbia; margin: .7rem 0; }
+  .copertina img { width: 100%; border: 1px solid $sabbia; }
+  p { margin-bottom: .8rem; } }
+.pulsante { display: inline-block; font-family: $font-family-sans-serif; font-size: .88rem; font-weight: 600; padding: .45rem .95rem; margin: 0 .5rem .5rem 0; border: 1.5px solid $verde; border-radius: 3px; text-decoration: none; }
+.pulsante.pieno { background: $verde; color: #fff; }
+.pulsante:hover { background: $verde-chiaro; color: $verde; }
+
+.voci { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: .9rem; margin: 1.2rem 0; }
+a.voce { display: block; border: 1px solid $sabbia; border-top: 4px solid $verde; padding: .8rem 1rem; text-decoration: none; color: $body-color; line-height: 1.4;
+  strong { display: block; font-family: $font-family-sans-serif; color: $verde; margin-bottom: .2rem; }
+  &:hover { background: $crema; } }
+
+// Scheda di un subtest, come in testa ai paragrafi del manuale.
+.scheda { display: grid; grid-template-columns: 1fr 270px; gap: 1.2rem; align-items: center; background: $crema; padding: .9rem 1rem; margin: .5rem 0 1.4rem;
+  dl { display: grid; grid-template-columns: 5rem 1fr; gap: .3rem .8rem; margin: 0; font-size: .92rem; line-height: 1.35; }
+  dt { font-family: $font-family-sans-serif; font-size: .76rem; color: $verde; padding-top: .12rem; }
+  dd { margin: 0; }
+  .esempio { background: #fff; border: 1px solid $sabbia; padding: .5rem; text-align: center;
+    img { width: 100%; }
+    .testo { min-height: 7rem; display: flex; align-items: center; justify-content: center; font-style: italic; line-height: 1.4; }
+    small { display: block; font-family: $font-family-sans-serif; font-size: .68rem; color: $grigio; } } }
+
+// Materiali da scaricare: miniatura della pagina, titolo, descrizione.
+.stampati { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 1.1rem; margin: 1.1rem 0 1.6rem; }
+a.stampato { display: flex; flex-direction: column; text-decoration: none; color: $body-color; line-height: 1.35; font-size: .88rem; border: 1px solid #ddd;
+  .pagina { background: $crema; height: 215px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid $sabbia;
+    img { max-height: 190px; max-width: 86%; border: 1px solid #ccc; background: #fff; } }
+  .testo { padding: .6rem .8rem .8rem; }
+  strong { display: block; font-family: $font-family-sans-serif; color: $verde; font-size: .92rem; }
+  small { display: block; font-family: $font-family-sans-serif; color: $grigio; margin-top: .3rem; font-size: .74rem; }
+  &:hover { border-color: $verde; } }
+
+@media (max-width: 700px) {
+  .apertura, .scheda { grid-template-columns: 1fr; }
+  .apertura .copertina { display: none; }
+  .scheda .esempio { max-width: 320px; }
+}

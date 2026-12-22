@@ -4,7 +4,7 @@
 # condivisa gonfierebbe la loro correlazione. Il controllo riguarda solo gli
 # stimoli presentati (consegna, opzioni, cue, bersaglio), non chiavi o rubriche.
 
-source(file.path(root, "R", "items", "load_items.R"), local = TRUE)
+source(file.path(root, "R", "load_items.R"), local = TRUE)
 spec <- bii_spec(root)
 
 sp <- load_item_bank("SP", root, spec)$items

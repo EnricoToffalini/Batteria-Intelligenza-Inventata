@@ -253,4 +253,4 @@ La distinzione fra 1 e 0 dipende dal riconoscimento del passaggio intermedio da
 parte dell'esaminatore. Come per CS, prima di considerare QS stabile serve un
 controllo di accordo fra due correttori indipendenti.
 Modello e istruzioni: `data/templates/scorer_agreement.csv` e
-`R/data/check_scorer_agreement.R` (vedi `data/README.md`).
+`R/check_scorer_agreement.R` (vedi `data/README.md`).

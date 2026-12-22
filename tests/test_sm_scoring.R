@@ -1,4 +1,4 @@
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
 
 sm <- load_item_bank("SM", root)
 items <- sm$items
@@ -169,7 +169,7 @@ stopifnot(!score_subtest_record("SM", record, root)$valid)
 # --- modulo di registrazione -----------------------------------------------------
 
 form <- utils::read.csv(
-  file.path(root, "materials", "record_forms", "SM_record_form.csv"),
+  file.path(root, "data", "record_forms", "SM_record_form.csv"),
   stringsAsFactors = FALSE, check.names = FALSE
 )
 stopifnot(

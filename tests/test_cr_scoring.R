@@ -1,4 +1,4 @@
-source(file.path(root, "R", "scoring", "administer.R"), local = TRUE)
+source(file.path(root, "R", "administer.R"), local = TRUE)
 
 cr <- load_item_bank("CR", root)
 items <- cr$items
@@ -145,7 +145,7 @@ stopifnot(!external_scored$valid, is.na(external_scored$raw_score))
 # --- modulo di registrazione --------------------------------------------------
 
 form <- utils::read.csv(
-  file.path(root, "materials", "record_forms", "CR_record_form.csv"),
+  file.path(root, "data", "record_forms", "CR_record_form.csv"),
   stringsAsFactors = FALSE, check.names = FALSE
 )
 stopifnot(

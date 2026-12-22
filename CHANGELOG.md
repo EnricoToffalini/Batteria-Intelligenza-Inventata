@@ -6,6 +6,39 @@ psicometricamente rilevanti e devono indicare gli artefatti rigenerati.
 
 ## Unreleased
 
+### Struttura, sito e identità grafica (2026-12-22, decisione 0009)
+
+- Nuovo sito in `docs/`, generato da `sito/` con `R/build_site.R` e pronto per
+  GitHub Pages: inizio, subtest, materiali, punteggi e norme, per gli studenti.
+- **Percorsi cambiati.** Tutti i PDF in `stampa/`, manuale compreso; script in `R/`
+  senza sottocartelle; immagini in `immagini/`; moduli CSV in `data/record_forms/`;
+  istruzioni per gli agenti in `agents/`; archivio in `archivio/`.
+- Fogli, tasselli, griglie e copertina del libretto seguono l'aspetto del manuale.
+  Gli stimoli non cambiano. La chiave di DM mostra la tavola con i disegni studiati
+  in evidenza; i fogli MP hanno lo spazio per il codice.
+- Manuale: le tabelle corte non si dividono più fra due pagine.
+- Shiny: file rinominato in `shiny/app.R`, perché `shiny::runApp('shiny')` non
+  trovava l'applicazione; «Pesca 1 soggetto casuale» ora calcola subito il profilo;
+  colori comuni agli altri materiali.
+- Nessun cambiamento a item, regole, punteggi o norme.
+
+### Batteria completa in bozza (2026-12-22, decisione 0008)
+
+- Nuovi item e stimoli per MR, RP, MO, MP, CL, SS e DM, con libretti, fogli,
+  tasselli, griglie e protocollo in `materials/stampa/`.
+- Manuale completo in `manual/manuale.pdf`: copertina, schede con un esempio per
+  ogni subtest, figure; stile comune con il protocollo in `manual/stile.typ`.
+  Nella stampa i nomi tecnici di file e colonne diventano termini comuni.
+- **Cambiano le norme**: simulazione dagli item, corretto l'errore per cui le
+  tabelle non dipendevano dall'età, aggiunti attendibilità e intervalli di
+  confidenza. Rigenerati tutti i file in `norms_BII/`.
+- **Cambia SS**: nuova composizione dei distrattori, durata 1 minuto e 30.
+- DM si corregge da conteggi aggregati; `timed_records.csv` ha la colonna
+  `delay_minutes`.
+- `tests/run_all.R` gira in parallelo e accetta un filtro.
+- Prototipi, gate e vecchi script spostati in `docs/archivio/`. I percorsi citati
+  nelle voci qui sotto si riferiscono a prima di questo spostamento.
+
 ### Added
 
 - `R/data/score_collected.R` (packet N8): punteggi grezzi per persona e

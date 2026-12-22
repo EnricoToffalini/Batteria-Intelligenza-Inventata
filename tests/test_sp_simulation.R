@@ -1,4 +1,4 @@
-source(file.path(root, "R", "simulation", "simulate_SP.R"), local = TRUE)
+source(file.path(root, "R", "simulate_SP.R"), local = TRUE)
 
 first <- simulate_sp(n = 400, seed = 42, root = root)
 second <- simulate_sp(n = 400, seed = 42, root = root)

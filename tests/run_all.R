@@ -1,37 +1,30 @@
 #!/usr/bin/env Rscript
 
-# Entry point deliberately based on base R so it remains usable before the
-# project adopts a test framework. Test files must stop() on failure.
-
-options(warn = 2)
+# Esegue tutti i test, ciascuno in un processo separato (4 alla volta).
+#
+#   Rscript tests/run_all.R            tutti
+#   Rscript tests/run_all.R spec norm  solo i file il cui nome contiene "spec" o "norm"
 
 root <- normalizePath(".", winslash = "/", mustWork = TRUE)
-required_root_files <- c(
-  "AGENTS.md",
-  "ROADMAP_V0.md",
-  "README.md",
-  "CHANGELOG.md",
-  "_BII - Batteria Intelligenza Inventata.md"
-)
+wanted <- commandArgs(trailingOnly = TRUE)
+files <- sort(list.files(file.path(root, "tests"), "^test_.*\\.R$", full.names = TRUE))
+if (length(wanted)) files <- files[grepl(paste(wanted, collapse = "|"), basename(files))]
+if (!length(files)) stop("Nessun file di test corrispondente in tests/.")
 
-missing <- required_root_files[!file.exists(file.path(root, required_root_files))]
-if (length(missing) > 0L) {
-  stop("File obbligatori mancanti: ", paste(missing, collapse = ", "))
+run_test <- function(path, root) {
+  code <- sprintf("options(warn = 2); root <- '%s'; e <- new.env(parent = baseenv()); assign('root', root, envir = e); source('%s', local = e, encoding = 'UTF-8')", root, path)
+  out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", "-e", shQuote(code)), stdout = TRUE, stderr = TRUE))
+  status <- attr(out, "status")
+  list(ok = is.null(status) || status == 0L, out = out)
 }
+cl <- parallel::makeCluster(min(4L, length(files)))
+results <- parallel::parLapplyLB(cl, files, run_test, root = root, chunk.size = 1)
+parallel::stopCluster(cl)
 
-test_files <- list.files(
-  file.path(root, "tests"),
-  pattern = "^test_.*\\.R$",
-  full.names = TRUE
-)
-
-if (length(test_files) == 0L) stop("Nessun file test_*.R trovato in tests/.")
-
-for (test_file in sort(test_files)) {
-  message("[TEST] ", sub(paste0("^", root, "/"), "", test_file))
-  test_env <- new.env(parent = baseenv())
-  assign("root", root, envir = test_env)
-  source(test_file, local = test_env)
+ok <- vapply(results, `[[`, logical(1), "ok")
+for (i in seq_along(files)) {
+  message(if (ok[i]) "[OK]    " else "[ERRORE] ", basename(files[i]))
+  if (!ok[i]) message(paste("        ", utils::tail(results[[i]]$out, 6), collapse = "\n"))
 }
-
-message("[OK] ", length(test_files), " test file(s) completed.")
+if (any(!ok)) stop(sum(!ok), " file di test su ", length(files), " non superati.", call. = FALSE)
+message("[OK] ", length(files), " file di test superati.")
