@@ -1,0 +1,11 @@
+---
+title: "Contributori"
+subtitle: "Chi ha lavorato alla BII"
+---
+
+```{r}
+#| output: asis
+# Il testo e quello di CONTRIBUTORI.md, senza il titolo.
+x <- readLines(file.path("..", "CONTRIBUTORI.md"), encoding = "UTF-8", warn = FALSE)
+cat(x[-1], sep = "\n")
+```

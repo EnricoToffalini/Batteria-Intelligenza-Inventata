@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/studenti.html</loc>
-    <lastmod>2026-12-22T20:06:38.871Z</lastmod>
+    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/contributori.html</loc>
+    <lastmod>2026-12-23T11:02:13.110Z</lastmod>
   </url>
   <url>
-    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/materiali.html</loc>
-    <lastmod>2026-12-23T09:43:35.089Z</lastmod>
-  </url>
-  <url>
-    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/subtest.html</loc>
-    <lastmod>2026-12-23T09:43:35.089Z</lastmod>
-  </url>
-  <url>
-    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/index.html</loc>
-    <lastmod>2026-12-23T09:43:35.089Z</lastmod>
+    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/norme.html</loc>
+    <lastmod>2026-12-23T10:01:20.239Z</lastmod>
   </url>
   <url>
     <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/manuale.html</loc>
     <lastmod>2026-12-23T09:46:40.261Z</lastmod>
   </url>
   <url>
-    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/norme.html</loc>
-    <lastmod>2026-12-23T10:01:20.239Z</lastmod>
+    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/index.html</loc>
+    <lastmod>2026-12-23T11:02:13.199Z</lastmod>
+  </url>
+  <url>
+    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/subtest.html</loc>
+    <lastmod>2026-12-23T09:43:35.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/materiali.html</loc>
+    <lastmod>2026-12-23T09:43:35.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/studenti.html</loc>
+    <lastmod>2026-12-22T20:06:38.871Z</lastmod>
   </url>
 </urlset>

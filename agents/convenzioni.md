@@ -32,10 +32,20 @@
 
 ## Versioni e stati
 
-- Stato della batteria: `0.0.0-dev` fino al primo incremento dichiarato.
-- `spec_version` aumenta per ogni modifica psicometricamente o
-  proceduralmente rilevante.
-- Gli output rigenerati riportano almeno `spec_version`, hash della spec, seed,
+- La versione della batteria sta solo in `spec/battery.yml` (`version`); copertina del
+  manuale e sito la leggono da lì. `schema_version` riguarda il formato dei file.
+- Formato `X.Y.Z`; quando una cifra sale, quelle alla sua destra tornano a zero:
+
+  | Cifra | Sale quando | Per esempio |
+  |---|---|---|
+  | `Z` | correzioni che non cambiano punteggi o norme | refusi, grafica, sito |
+  | `Y` | cambiano item, regole, punteggi o norme, o si chiude una fase di revisione | un item sostituito; `0.1.0` = prima revisione umana completa |
+  | `X` | i punteggi non sono più confrontabili con prima | nuova struttura della batteria |
+
+- Finché `X` è 0 la batteria è una bozza e tutto può cambiare. **Il passaggio a
+  `1.0.0` lo decide solo Enrico**: un agente non lo fa e non lo propone nei file.
+- A ogni nuova versione corrisponde un titolo in `CHANGELOG.md`.
+- Gli output rigenerati riportano almeno la versione, hash della spec, seed,
   data di build e, quando disponibile, commit Git.
 - I file simulati hanno `SIMULAT` nel nome. Non
   introdurre nuovi file, schermate o documenti chiamati `OFFICIAL`.

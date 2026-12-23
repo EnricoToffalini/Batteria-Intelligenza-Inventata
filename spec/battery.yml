@@ -1,6 +1,6 @@
 schema_version: "0.1.0"
 battery_id: BII
-version: "0.0.0-dev"
+version: "0.0.1"
 status: draft
 intended_use: didactic_only
 clinical_or_diagnostic_use: false

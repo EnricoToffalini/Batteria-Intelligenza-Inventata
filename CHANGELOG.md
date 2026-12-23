@@ -4,7 +4,14 @@ Il progetto usa versionamento semantico pre-1.0. I cambiamenti a item,
 scoring, routing, range grezzi, composizione di indici o simulazione sono
 psicometricamente rilevanti e devono indicare gli artefatti rigenerati.
 
-## Unreleased
+## 0.0.1 (2026-12-23)
+
+### Versione e contributori (2026-12-23, decisione 0011)
+
+- La versione è **0.0.1**, scritta solo in `spec/battery.yml`. La copertina del manuale
+  diceva «1.0» per errore; ora la legge dalla spec, come la pagina iniziale del sito.
+- Nuovo `CONTRIBUTORI.md`, con la pagina «Contributori» nel sito.
+- Nessun cambiamento a item, regole, punteggi o norme.
 
 ### Manuale a schermo, caratteri più grandi, nuvolette (2026-12-23, decisione 0010)
 

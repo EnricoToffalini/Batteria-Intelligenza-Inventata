@@ -1,7 +1,7 @@
 project:
   type: website
   output-dir: ../docs
-  render: [index.qmd, subtest.qmd, manuale.qmd, materiali.qmd, norme.qmd, studenti.qmd]
+  render: [index.qmd, subtest.qmd, manuale.qmd, materiali.qmd, norme.qmd, studenti.qmd, contributori.qmd]
   resources: [font/OFL.txt]
 
 website:
@@ -20,6 +20,7 @@ website:
       - {href: materiali.qmd, text: "Materiali"}
       - {href: norme.qmd, text: "Punteggi e norme"}
       - {href: studenti.qmd, text: "Per gli studenti"}
+      - {href: contributori.qmd, text: "Contributori"}
     right:
       - {href: "https://github.com/EnricoToffalini/BII-Batteria-Intelligenza-Inventata", icon: github, aria-label: "Repository su GitHub"}
   page-footer:

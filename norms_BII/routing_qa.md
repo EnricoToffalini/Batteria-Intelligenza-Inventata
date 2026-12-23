@@ -6,12 +6,12 @@
 
 ## Manifest di build
 
-- data: 2026-12-22
+- data: 2026-12-23
 - seed: 20260912
 - n simulati per subtest: 4000
-- versione spec: 0.0.0-dev
-- hash spec: b32e09fde6a324d2b7e0dd7cf7ecb9ea
-- commit: 7690f74
+- versione spec: 0.0.1
+- hash spec: 28f53d3fc52a3fc58e4ed2ae2f67e99d
+- commit: c28852b
 - modello: logistico a soglie ordinate, slope 1.2, passo soglie 0.55
 
 ## SP — Significato delle Parole

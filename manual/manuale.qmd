@@ -34,7 +34,7 @@ source("_setup.R")
     #line(length: 3cm, stroke: 3pt + sabbia)
     #text(size: 15pt)[Manuale]
     #v(0.2em)
-    #text(size: 11pt, fill: grigio)[Versione didattica 1.0. Corso di Psicologia dell'Intelligenza.\
+    #text(size: 11pt, fill: grigio)[Versione `r spec$battery$version`, bozza didattica. Corso di Psicologia dell'Intelligenza.\
     Non è uno strumento clinico; le norme sono simulate.]
   ])
 ]

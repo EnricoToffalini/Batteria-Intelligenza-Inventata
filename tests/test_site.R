@@ -38,6 +38,15 @@ check(!grepl("#(block|text|table)\\(", manual_page), "docs/manuale.html contiene
 # SS e solo il subtest: il punteggio standard si scrive PStd, ovunque lo si legga.
 for (f in c("manual/_manuale.qmd", "manual/protocollo.qmd", "shiny/app.R")) check(!grepl("(?i)standard\\w*\\W{1,6}SS\\b|\\(SS,|\"SS\", *\"(P|IC)", read(f), perl = TRUE), f, ": il punteggio standard si abbrevia PStd, non SS.")
 
+# --- versione dalla spec, contributori aggiornati ----------------------------------
+version <- yaml::read_yaml(file.path(root, "spec", "battery.yml"))$version
+check(grepl(paste0("Versione ", version, ","), read("docs/index.html"), fixed = TRUE), "docs/index.html non riporta la versione ", version, ". Lanciare R/build_site.R.")
+cover <- gsub("\\s+", " ", pdftools::pdf_text(file.path(root, "stampa", "manuale.pdf"))[1])
+check(grepl(paste0("Versione ", version, ","), cover, fixed = TRUE), "La copertina del manuale non riporta la versione ", version, ". Lanciare R/build_manual.R.")
+people <- found("(?m)(?<=^\\| \\*\\*)[^*]+", read("CONTRIBUTORI.md"))
+absent <- people[!vapply(people, grepl, TRUE, x = read("docs/contributori.html"), fixed = TRUE)]
+check(length(people) > 0 && !length(absent), "docs/contributori.html: mancano ", paste(absent, collapse = ", "), ". Lanciare R/build_site.R.")
+
 # --- nuvolette: ogni subtest, abilita, indice e QI ha la sua voce ------------------
 source(file.path(root, "R", "load_spec.R"), local = TRUE)
 battery <- read_bii_spec(root)$battery

@@ -23,12 +23,12 @@ Una cartella per tipo di cosa, senza livelli intermedi.
 
 | Fonte | Derivato |
 |---|---|
-| `spec/` | norme, moduli, tabelle del manuale, schede del sito |
+| `spec/` | norme, moduli, tabelle del manuale, schede del sito, numero di versione |
 | `items/source/*.csv` | libretti, chiavi, griglie, protocollo, norme |
 | `items/rubrics/*.md` | Appendice C del manuale |
 | `manual/_manuale.qmd`, `manual/ADMINISTRATION.md`, `manual/_figure.R` | `stampa/manuale.pdf` e `docs/manuale.html` |
 | `manual/manuale.qmd`, `manual/protocollo.qmd`, `manual/stile.typ` | copertina, indice e aspetto dei PDF |
-| `sito/*.qmd`, `sito/stile.scss`, `sito/sigle.csv`, `LAVORI_STUDENTI.md`, `stampa/` | `docs/` |
+| `sito/*.qmd`, `sito/stile.scss`, `sito/sigle.csv`, `LAVORI_STUDENTI.md`, `CONTRIBUTORI.md`, `stampa/` | `docs/` |
 
 La tabella «Chiave rapida» nelle rubriche di MR, RP, MO e MP è generata, fra due
 marcatori, dai CSV.

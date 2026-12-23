@@ -53,6 +53,9 @@ valide: contano anche numerosità e rappresentatività del campione.
 
 - Si cambia **un subtest per volta**, poi `rebuild_all.R` e `run_all.R`.
 - Non si copiano item da test pubblicati, nemmeno modificati.
-- Nessun nome, email o dato identificativo nel repository.
+- Nessun nome, email o dato identificativo di chi è stato esaminato nel repository.
+- Chi contribuisce, anche con poco, può comparire fra i
+  [contributori](https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/contributori.html):
+  basta una riga in `CONTRIBUTORI.md`.
 - Ogni cambiamento di item, punteggi o regole si annota in `CHANGELOG.md`.
 - I punti dubbi già noti sono in fondo a ogni `items/design/<ID>.md`.
