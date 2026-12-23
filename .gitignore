@@ -7,4 +7,5 @@ manual/_fig*/
 manual/.quarto/
 sito/.quarto/
 sito/fig/
+sito/_sigle.html
 **/*.quarto_ipynb

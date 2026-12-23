@@ -8,6 +8,12 @@
 - L'ID è stabile: un subtest ritirato non cede il suo ID a un nuovo costrutto.
 - Nella spec usare l'ID, non il nome visualizzato, per chiavi e dipendenze.
 
+## Sigle dei punteggi
+
+- `PP` punteggio ponderato, `PStd` punteggio standard, `IC` intervallo di confidenza.
+- `SS` è solo il subtest Scansione Selettiva. Fanno eccezione le colonne `SS` e
+  `*_SS` dei file in `norms_BII/`, lette dagli script: non si mostrano mai così.
+
 ## ID degli item
 
 - Formato: `<SUBTEST>-<TIPO>-<NN>`, per esempio `MR-SC-01` o `SP-PR-02`.

@@ -1,4 +1,7 @@
-# Funzioni comuni a manuale.qmd, protocollo.qmd e alle pagine del sito.
+# Funzioni comuni a manuale.qmd, protocollo.qmd e alle pagine del sito. Le pagine
+# del sito passano da sito/_sito.R, che mette WEB a TRUE e riscrive in HTML tab(),
+# figura(), avviso(), scheda(), appendice(), file_pdf() e chiave_mosaici().
+if (!exists("WEB")) WEB <- FALSE
 options(OutDec = ",", knitr.kable.NA = "")
 root <- normalizePath("..", winslash = "/")
 source(file.path(root, "R", "load_spec.R"))
@@ -14,19 +17,30 @@ typ <- function(...) cat("\n```{=typst}\n", ..., "\n```\n\n", sep = "")
 ty <- function(x) paste0("\u0001", x)
 esc <- function(x) { x <- as.character(x); x[is.na(x) | x == "NA"] <- ""; own <- startsWith(x, "\u0001"); y <- gsub("([\\\\#$*_`<>@~\\[\\]])", "\\\\\\1", x, perl = TRUE); y <- gsub("//", "/\\/", y, fixed = TRUE); ifelse(own, sub("\u0001", "", x), y) }
 # Tabella Typst: intestazione ripetuta a ogni pagina, righe mai spezzate.
-typ_table <- function(df, widths = NULL, align = NULL, size = 8.5, header = names(df), pad = 3, whole = FALSE, title = "") {
+typ_table <- function(df, widths = NULL, align = NULL, size = 10, header = names(df), pad = 3, whole = FALSE, title = "", gruppi = NULL) {
   if (is.null(widths)) widths <- rep("auto", ncol(df))
   if (is.null(align)) align <- ifelse(vapply(df, is.numeric, TRUE), "right", "left")
-  num <- function(v) format(v, decimal.mark = ".")
+  num <- function(v) format(v, decimal.mark = "."); testata <- if (size > 9) round(.9 * size, 1) else min(8, size)
   cells <- vapply(df, function(v) esc(if (is.numeric(v)) format(v, trim = TRUE) else v), character(nrow(df)))
   rows <- apply(matrix(cells, ncol = ncol(df)), 1, function(r) paste0("[", r, "]", collapse = ", "))
   typ("#block(width: 100%, breakable: ", if (whole) "false" else "true", ")[\n",
-    if (nzchar(title)) paste0("#block(above: 0.4em, below: 0.6em, text(font: bastoni, size: 9.5pt, fill: verde, weight: \"bold\")[", esc(title), "])\n"),
-    "#show table: set text(size: ", num(size), "pt)\n#show table.cell.where(y: 0): set text(size: ", num(min(8, size)), "pt)\n",
-    "#table(columns: (", paste(widths, collapse = ", "), ",), align: (", paste(paste(align, "+ horizon"), collapse = ", "), ",), inset: (x: ", if (size < 7.5) "2pt" else "4pt", ", y: ", num(pad), "pt),\n",
-    "table.header(", paste0("[", esc(header), "]", collapse = ", "), "),\n", paste(rows, collapse = ",\n"), ",\ntable.hline())]")
+    if (nzchar(title)) paste0("#block(above: 0.4em, below: 0.6em, sticky: true, text(font: bastoni, size: 11pt, fill: verde, weight: \"bold\")[", esc(title), "])\n"),
+    "#show table: set text(size: ", num(size), "pt)\n#show table.cell.where(y: 0): set text(size: ", num(testata), "pt)\n",
+    "#table(columns: (", paste(widths, collapse = ", "), ",), align: (", paste(paste(align, "+ horizon"), collapse = ", "), ",), inset: (x: ", if (ncol(df) > 9) "2pt" else "4pt", ", y: ", num(pad), "pt),\n",
+    # gruppi: una riga sopra l'intestazione; la prima voce copre la prima colonna, le altre tre colonne ciascuna.
+    "table.header(", if (length(gruppi)) paste0(paste0("table.cell(colspan: ", c(1, rep(3, length(gruppi) - 1)), ", align: center, fill: rgb(\"#e6f0ee\"))[#text(font: bastoni, fill: verde, weight: \"bold\", size: ", num(testata), "pt)[", esc(gruppi), "]]", collapse = ", "), ", "), paste0("[", esc(header), "]", collapse = ", "), "),\n", paste(rows, collapse = ",\n"), ",\ntable.hline())]")
 }
-figura <- function(path, testo, width = "100%") typ("#block(breakable: false, width: 100%)[#align(center, image(\"", path, "\", width: ", width, "))\n#didascalia[", esc(testo), "]]")
+# Tabella del manuale. richiudi vale solo per il sito: la tabella sta in una voce da aprire.
+tab <- function(..., pad = 3.4, richiudi = FALSE) typ_table(..., pad = pad)
+# alt descrive la figura a chi non la vede: serve al sito.
+figura <- function(path, testo, width = "100%", alt = "") typ("#block(breakable: false, width: 100%)[#align(center, image(\"", path, "\", width: ", width, "))\n#didascalia[", esc(testo), "]]")
+avviso <- function(titolo, testo) typ("#avviso(\"", titolo, "\")[", gsub("**", "*", testo, fixed = TRUE), "]")
+appendice <- function(titolo, id) typ("#heading(level: 1, numbering: none)[", titolo, "]")
+file_pdf <- function(x) x
+chiave_mosaici <- function() {
+  b <- bank("MO"); b <- b[b$item_type == "scored", ]
+  typ("#block(breakable: false)[#grid(columns: (1fr,) * 4, row-gutter: 12pt, align: center, ", paste0("[#image(\"", mapply(mosaic_svg, b$target, seq_len(nrow(b))), "\", width: 2.5cm)#v(-0.5em)*", seq_len(nrow(b)), "* #text(size: 9.5pt, fill: grigio)[", b$n_tiles, " tasselli]]", collapse = ", "), ")]")
+}
 
 # --- dal repository alla stampa ----------------------------------------------
 # I file Markdown servono anche a chi lavora al computer: citano CSV, script e
@@ -92,14 +106,17 @@ leggi_md <- function(path) {
   x <- per_stampa(senza_sezioni(x, "^## (Limiti dichiarati|Vincoli rispettati|Due item che meritano|Item più esposti|Note sui distrattori|Come sono costruiti|Perché tre compiti)"))
   x <- gsub("\\[([^]]+)\\]\\((#|[^)h])[^)]*\\)", "\\1", x)
   x <- gsub(" — ", " – ", x, fixed = TRUE)
-  x[x == "GRIGLIA_SIGLE"] <- paste0("```{=typst}\n#align(center, image(\"", labelled_grid_svg(), "\", width: 4.2cm))\n```")
+  x[x == "GRIGLIA_SIGLE"] <- if (WEB) paste0("![](", labelled_grid_svg(), "){width=170px fig-alt=\"Griglia 4 per 4: colonne da A a D, righe da 1 a 4\"}") else paste0("```{=typst}\n#align(center, image(\"", labelled_grid_svg(), "\", width: 4.2cm))\n```")
+  if (WEB) return(tabelle_larghe(unlist(strsplit(paste(x, collapse = "\n"), "\n"))))
   tabelle_intere(tabelle_larghe(unlist(strsplit(paste(x, collapse = "\n"), "\n"))))
 }
 # Quarto chiude in un riquadro i titoli {.unnumbered}, e li un salto pagina non e
 # ammesso: i titoli di secondo livello senza numero si scrivono in Typst.
-scala_titoli <- function(x, shift, plain = FALSE) {
+# Nel sito basta la classe, e id e l'ancora a cui puntano gli altri collegamenti.
+scala_titoli <- function(x, shift, plain = FALSE, id = "") {
   h <- grepl("^#+ ", x) & cumsum(grepl("^```", x)) %% 2 == 0; x[h] <- paste0(strrep("#", shift), x[h])
-  if (plain) { two <- h & grepl("^## ", x); x[two] <- paste0("\n```{=typst}\n#heading(level: 2, numbering: none)[", esc(sub("^## ", "", x[two])), "]\n```\n") }
+  if (plain && WEB) { two <- h & grepl("^## ", x); x[two] <- paste0(x[two], " {.unnumbered", if (nzchar(id)) paste0(" #", id), "}") }
+  if (plain && !WEB) { two <- h & grepl("^## ", x); x[two] <- paste0("\n```{=typst}\n#heading(level: 2, numbering: none)[", esc(sub("^## ", "", x[two])), "]\n```\n") }
   x
 }
 
@@ -112,22 +129,34 @@ dati_scheda <- function(id) {
 nota_esempio <- function(id) if (id %in% c("MO", "DM", "PG", "CR")) "Esempio illustrativo" else "Esempio: item di prova"
 scheda <- function(id) {
   b <- if (id %in% c("CL", "SS", "DM")) NULL else bank(id)
-  voce <- c(SP = "«Che cosa significa *acqua*?»", RS = "«Scarpa sta a piede come guanto sta a…»\n\nmano · testa · gamba · collo", SM = "1 – 9 → *9 – 1*\n\n(a ritroso)", CR = "treno … foglia\n\n#text(size: 8pt)[poi, dopo 15 minuti:]\n\ntreno … *?*")
+  voce <- c(SP = "«Che cosa significa *acqua*?»", RS = "«Scarpa sta a piede come guanto sta a…»\n\nmano · testa · gamba · collo", SM = "1 – 9 → *9 – 1*\n\n(a ritroso)", CR = "treno … foglia\n\n#text(size: 9.5pt)[poi, dopo 15 minuti:]\n\ntreno … *?*")
   if (id == "SP") voce["SP"] <- paste0("«", esc(b$prompt[1]), "»")
   voce[c("CS", "QS")] <- vapply(c("CS", "QS"), function(i) paste0("«", esc(bank(i)$prompt[1]), "»"), "")
-  es <- if (id %in% names(voce)) paste0("[#block(height: 3cm, width: 100%, align(center + horizon, text(size: 10.5pt, style: \"italic\")[", voce[[id]], "]))]") else paste0("image(\"", example_svg(id), "\", width: 100%)")
+  es <- if (id %in% names(voce)) paste0("[#block(height: 2.7cm, width: 100%, align(center + horizon, text(size: 11.5pt, style: \"italic\")[", voce[[id]], "]))]") else paste0("image(\"", example_svg(id), "\", width: 100%)")
   dati <- dati_scheda(id)
   typ("#scheda(dati: (", paste0("(\"", names(dati), "\", [", esc(dati), "])", collapse = ", "), "), esempio: ", es, ", nota: \"", nota_esempio(id), "\")")
+}
+# Le tabelle dei punti di partenza (eta | primo item) si girano: una colonna per
+# eta occupa meta dello spazio.
+partenze_in_riga <- function(x) {
+  for (k in rev(grep("^\\| *Età *\\|", x))) {
+    last <- k; while (last < length(x) && grepl("^\\|", x[last + 1])) last <- last + 1
+    cells <- lapply(strsplit(sub("^\\|", "", x[c(k, (k + 2):last)]), "|", fixed = TRUE), trimws)
+    row <- function(j) paste0("| ", paste(vapply(cells, `[`, "", j), collapse = " | "), " |")
+    x <- append(x[-(k:last)], c(row(1), paste0("|", strrep("---|", length(cells))), row(2)), k - 1)
+  }
+  x
 }
 # Capitolo Somministrazione: una scheda in testa a ogni subtest, che comincia
 # sempre su una pagina nuova.
 stampa_somministrazione <- function() {
-  x <- leggi_md("manual/ADMINISTRATION.md"); x <- x[-(1:grep("^# ", x)[1])]
+  x <- partenze_in_riga(leggi_md("manual/ADMINISTRATION.md")); x <- x[-(1:grep("^# ", x)[1])]
   top <- grep("^# ", x); part <- function(i) x[i[1]:i[2]]
   cat("\n\n", paste(scala_titoli(x[1:(top[1] - 1)], 0), collapse = "\n"), "\n\n", sep = "")
   for (k in seq_along(top)) {
     s <- part(c(top[k], c(top, length(x) + 1)[k + 1] - 1)); id <- sub("^# ([A-Z]+) .*", "\\1", s[1])
-    typ("#pagebreak(weak: true)"); cat("\n", scala_titoli(s[1], 1), "\n\n", sep = ""); scheda(id)
+    typ("#pagebreak(weak: true)"); cat("\n", scala_titoli(s[1], 1), " {#somm-", id, "}\n\n", sep = ""); scheda(id)
+    if (WEB) s <- gsub("(?<!\\[)Appendice C", paste0("[Appendice C](#corr-", if (id %in% c("CL", "SS", "DM")) "tempo_e_memoria" else id, ")"), s, perl = TRUE)
     cat("\n", paste(scala_titoli(s[-1], 1), collapse = "\n"), "\n\n", sep = "")
   }
 }

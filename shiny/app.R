@@ -203,7 +203,7 @@ ui <- fluidPage(
       
       tags$hr(),
       fluidRow(
-        column(8, h3("Indici e quozienti (SS, M = 100, DS = 15)")),
+        column(8, h3("Indici e quozienti (PStd, M = 100, DS = 15)")),
         column(4, checkboxInput("show_radar_indices", "Mostra come radar", value = FALSE))
       ),
       conditionalPanel(
@@ -457,7 +457,7 @@ server <- function(input, output, session) {
       geom_point(data = df %>% filter(!is.na(SS)), aes(x = abbr, y = SS), size = 3.4, colour = VERDE) +
       geom_line(data = df %>% filter(!is.na(SS)), aes(x = abbr, y = SS, group = 1), linewidth = 0.7, colour = VERDE) +
       scale_y_continuous(limits = c(40, 160), breaks = c(40, 55, 70, 85, 100, 115, 130, 145, 160)) +
-      labs(x = NULL, y = "Punteggio standardizzato (SS)") +
+      labs(x = NULL, y = "Punteggio standard (PStd)") +
       guides(fill = "none") +
       theme_bii(14) +
       theme(panel.grid.major.x = element_blank())

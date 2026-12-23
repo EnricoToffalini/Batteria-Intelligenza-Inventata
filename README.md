@@ -11,7 +11,7 @@ come si costruisce, si somministra, si corregge e si interpreta un test.
 
 | Che cosa | Dove |
 |---|---|
-| **Manuale**, con norme e criteri di correzione | [`stampa/manuale.pdf`](stampa/manuale.pdf) |
+| **Manuale**, con norme e criteri di correzione | [`stampa/manuale.pdf`](stampa/manuale.pdf), da stampare; [sul sito](https://enricotoffalini.github.io/BII-Batteria-Intelligenza-Inventata/manuale.html), a schermo |
 | **Materiali da stampare** (A4 al 100%): libretto, fogli, tasselli, protocollo, griglie | [`stampa/`](stampa/) |
 | **Che cosa resta da fare** | [`LAVORI_STUDENTI.md`](LAVORI_STUDENTI.md) |
 | Item, istruzioni e criteri di correzione | [`items/`](items/README.md) |
@@ -35,7 +35,7 @@ Rscript -e "shiny::runApp('shiny')"    # apre il calcolo dei punteggi
 ```
 
 Pacchetti R: `yaml`, `gamlss`, `lavaan`, `shiny`, `bslib`, `tidyverse`, `knitr`,
-`rmarkdown`, `png`, `pdftools`.
+`rmarkdown`, `png`, `pdftools`, `jsonlite`.
 
 ## Come si cambia un item
 

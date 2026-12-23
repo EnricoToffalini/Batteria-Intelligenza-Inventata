@@ -8,7 +8,7 @@ subtitle: "PDF pronti da stampare, in A4 al 100%"
 source("_sito.R")
 ```
 
-Si stampa **senza adattamento alla pagina**: nel foglio dei tasselli una linea di 50 mm permette di controllare la scala. Servono anche un cronometro, due matite, una penna, una gomma e fogli bianchi.
+Si stampa **senza adattamento alla pagina**: nel foglio dei tasselli una linea di 50 mm permette di controllare la scala. Il manuale si legge anche [a schermo](manuale.qmd). Servono anche un cronometro, due matite, una penna, una gomma e fogli bianchi.
 
 ## Per la somministrazione
 

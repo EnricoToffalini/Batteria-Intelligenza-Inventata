@@ -1,7 +1,7 @@
 project:
   type: website
   output-dir: ../docs
-  render: [index.qmd, subtest.qmd, materiali.qmd, norme.qmd, studenti.qmd]
+  render: [index.qmd, subtest.qmd, manuale.qmd, materiali.qmd, norme.qmd, studenti.qmd]
   resources: [font/OFL.txt]
 
 website:
@@ -16,6 +16,7 @@ website:
     left:
       - {href: index.qmd, text: "Inizio"}
       - {href: subtest.qmd, text: "Subtest"}
+      - {href: manuale.qmd, text: "Manuale"}
       - {href: materiali.qmd, text: "Materiali"}
       - {href: norme.qmd, text: "Punteggi e norme"}
       - {href: studenti.qmd, text: "Per gli studenti"}
@@ -33,6 +34,7 @@ format:
     toc-title: "In questa pagina"
     anchor-sections: false
     smooth-scroll: false
+    include-after-body: [_sigle.html, _nuvolette.html]
 execute:
   echo: false
   warning: false

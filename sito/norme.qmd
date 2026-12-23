@@ -19,7 +19,7 @@ avviso("Che cosa sono questi numeri", paste0(nrow(raw), " persone <strong>simula
 
 1. Si sommano i punti di ogni subtest (**grezzo**).
 2. Il grezzo diventa un **punteggio ponderato** (PP: media 10, deviazione standard 3) con la tabella della fascia d'età.
-3. Si sommano i PP dei subtest previsti e la somma diventa un **punteggio standard** (media 100, deviazione standard 15).
+3. Si sommano i PP dei subtest previsti e la somma diventa un **punteggio standard** (PStd: media 100, deviazione standard 15).
 4. Si riporta sempre anche l'**intervallo di confidenza**.
 
 ```{r}
@@ -27,7 +27,7 @@ avviso("Che cosa sono questi numeri", paste0(nrow(raw), " persone <strong>simula
 tabella(data.frame(Misura = sub("_", " ", names(comp)), Nome = name_of(names(comp)), Subtest = vapply(comp, paste, "", collapse = " + ")))
 ```
 
-Le tabelle complete sono nelle Appendici A e B del [manuale](stampa/manuale.pdf). Gli stessi calcoli si fanno con l'applicazione Shiny, che si apre dal proprio computer dopo aver scaricato il repository:
+Le tabelle complete sono nelle [Appendici A](manuale.qmd#appendice-a) e [B](manuale.qmd#appendice-b) del manuale. Gli stessi calcoli si fanno con l'applicazione Shiny, che si apre dal proprio computer dopo aver scaricato il repository:
 
 ```powershell
 Rscript -e "shiny::runApp('shiny')"
@@ -59,6 +59,8 @@ tabella(d, c("l", "c", "c", "c"))
 ```
 
 ## File dei dati simulati
+
+In questi file il punteggio standard (PStd) sta nella colonna `SS` o in quelle che finiscono in `_SS`, da non confondere con il subtest SS.
 
 ```{r}
 #| output: asis

@@ -8,7 +8,7 @@ subtitle: "Raggruppati per abilità ampia"
 source("_sito.R")
 ```
 
-Nove subtest (*core*) formano il QI totale. Tre (di *completamento*) completano gli indici. Tre (*supplementari*) servono solo per un approfondimento qualitativo. Le regole di somministrazione sono nel [manuale](stampa/manuale.pdf).
+Nove subtest (*core*) formano il QI totale. Tre (di *completamento*) completano gli indici. Tre (*supplementari*) servono solo per un approfondimento qualitativo. Le regole di somministrazione sono nel [manuale](manuale.qmd).
 
 ```{r}
 #| output: asis

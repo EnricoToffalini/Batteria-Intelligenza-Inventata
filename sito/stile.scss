@@ -65,6 +65,36 @@ figure.figura { margin: 1.4rem 0;
   img { width: 100%; }
   figcaption { font-family: $font-family-sans-serif; font-size: .78rem; color: $grigio; margin-top: .4rem; } }
 
+// Pagina del manuale: titoli di terzo e quarto livello, consegne da leggere, norme da aprire.
+h4 { font-size: .95rem; margin-top: 1.1rem; }
+h5 { font-size: .9rem; color: $grigio; }
+.header-section-number { color: $verde; margin-right: .25rem; }
+h2 > .header-section-number { color: $sabbia; font-size: 1.15em; }
+blockquote.blockquote { background: $crema; border-left: 4px solid $sabbia; color: $body-color; font-size: 1em; padding: .6rem 1rem; margin: .9rem 0;
+  p:last-child { margin: 0; } }
+// Chi arriva da un collegamento vede il titolo sotto la barra, non dietro.
+main section[id] { scroll-margin-top: 4.5rem; }
+details.norme { border-bottom: 1px solid $sabbia;
+  summary { font-family: $font-family-sans-serif; font-size: .9rem; font-weight: 600; color: $verde; padding: .4rem .2rem; cursor: pointer; }
+  summary:hover { background: $crema; }
+  .tabella { max-height: 75vh; overflow: auto; margin-bottom: 1rem; }
+  .table { font-size: .8rem; margin-bottom: 0 !important;
+    > thead > tr > th { position: sticky; top: 0; font-size: .72rem; }
+    > :not(caption) > * > * { padding: .2rem .3rem; white-space: nowrap; } } }
+.mosaici { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1rem; margin: 1rem 0; text-align: center;
+  img { display: block; width: 96px; margin: 0 auto .2rem; }
+  small { font-family: $font-family-sans-serif; color: $grigio; } }
+
+// Sigle con la nuvoletta (vedi _nuvolette.html).
+abbr.nota { text-decoration: underline dotted $sabbia 1.5px; text-underline-offset: 3px; cursor: help; }
+abbr.nota:focus-visible { outline: 2px solid $sabbia; outline-offset: 2px; }
+.tippy-box[data-theme~="bii"] { background: #fff; color: $body-color; border: 1px solid $sabbia; border-top: 3px solid $verde; border-radius: 3px; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); font-size: .82rem; line-height: 1.35; text-align: left;
+  .tippy-content { padding: .5rem .7rem; }
+  strong, span, small { display: block; }
+  strong { font-family: $font-family-sans-serif; font-size: .8rem; color: $verde; }
+  small { font-family: $font-family-sans-serif; font-size: .7rem; color: $grigio; margin-top: .2rem; }
+  .tippy-arrow { color: $sabbia; } }
+
 // Apertura della pagina iniziale.
 .apertura { display: grid; grid-template-columns: 1fr 240px; gap: 2.5rem; align-items: center; margin: 1.2rem 0 1.6rem;
   .sigla { font-family: $font-family-sans-serif; font-weight: 700; font-size: 4.2rem; line-height: 1; color: $verde; margin: 0; }
@@ -105,4 +135,5 @@ a.stampato { display: flex; flex-direction: column; text-decoration: none; color
   .apertura, .scheda { grid-template-columns: 1fr; }
   .apertura .copertina { display: none; }
   .scheda .esempio { max-width: 320px; }
+  .table { display: block; overflow-x: auto; }
 }

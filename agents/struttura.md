@@ -26,11 +26,22 @@ Una cartella per tipo di cosa, senza livelli intermedi.
 | `spec/` | norme, moduli, tabelle del manuale, schede del sito |
 | `items/source/*.csv` | libretti, chiavi, griglie, protocollo, norme |
 | `items/rubrics/*.md` | Appendice C del manuale |
-| `manual/ADMINISTRATION.md`, `manual/manuale.qmd`, `manual/stile.typ`, `manual/_figure.R` | `stampa/manuale.pdf`, `stampa/protocollo.pdf` |
-| `sito/*.qmd`, `sito/stile.scss`, `LAVORI_STUDENTI.md`, `stampa/` | `docs/` |
+| `manual/_manuale.qmd`, `manual/ADMINISTRATION.md`, `manual/_figure.R` | `stampa/manuale.pdf` e `docs/manuale.html` |
+| `manual/manuale.qmd`, `manual/protocollo.qmd`, `manual/stile.typ` | copertina, indice e aspetto dei PDF |
+| `sito/*.qmd`, `sito/stile.scss`, `sito/sigle.csv`, `LAVORI_STUDENTI.md`, `stampa/` | `docs/` |
 
 La tabella «Chiave rapida» nelle rubriche di MR, RP, MO e MP è generata, fra due
 marcatori, dai CSV.
+
+## Manuale: un testo, due versioni
+
+Il testo si scrive **solo** in `manual/_manuale.qmd`. Lo includono
+`manual/manuale.qmd` (PDF, con Typst) e `sito/manuale.qmd` (pagina del sito).
+Tabelle, figure, riquadri e schede si scrivono con funzioni che hanno lo stesso
+nome nelle due versioni: `tab()`, `figura()`, `avviso()`, `scheda()`,
+`appendice()`. Quella per la carta è in `manual/_setup.R`, quella in HTML in
+`sito/_sito.R`: se se ne aggiunge una, va scritta in tutti e due. Un blocco Typst
+nel testo compare solo nel PDF.
 
 ## Script in `R/`
 
@@ -56,7 +67,12 @@ scorciatoie per il solo SP.
 
 ## Sito
 
+Le nuvolette sulle sigle prendono subtest, abilità, indici e QI dalla spec, le altre
+voci (PP, IC…) da `sito/sigle.csv`: per aggiungerne una basta una riga.
+
 `docs/` è servita da GitHub Pages (Settings → Pages → `main`, `/docs`). Per vedere
-una pagina mentre la si scrive: `quarto preview sito`. Prima di consegnare,
+una pagina mentre la si scrive: `quarto preview sito` (dopo aver lanciato
+almeno una volta `R/build_site.R`, che prepara miniature e sigle). Aperta dal disco, senza
+server, una pagina di `docs/` non aggiorna l'indice laterale. Prima di consegnare,
 `Rscript R/build_site.R`, che copia anche i PDF: `docs/stampa/` deve restare
 identica a `stampa/`, e un test lo controlla.

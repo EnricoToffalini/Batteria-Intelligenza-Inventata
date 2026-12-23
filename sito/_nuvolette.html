@@ -1,0 +1,37 @@
+<script>
+// Nuvolette sulle sigle. L'elenco SIGLE e in _sigle.html, che R/build_site.R
+// ricava dalla spec e da sigle.csv. Tippy e la libreria gia caricata da Quarto.
+document.addEventListener("DOMContentLoaded", function () {
+  const main = document.querySelector("main");
+  if (!main || !window.tippy) return;
+  const salta = "a, h1, h2, h3, h4, h5, h6, summary, code, pre, script, style, abbr, .sigla, .avviso-titolo";
+  const chiavi = Object.keys(SIGLE).sort((a, b) => b.length - a.length);
+  // Una sigla dentro un codice (SP-SC-01) o una parola non conta.
+  const cerca = new RegExp("(?<![\\p{L}\\d_-])(" + chiavi.join("|").replace(/ /g, "\\s+") + ")(?![\\p{L}\\d_-])", "gu");
+  const viste = new Set();
+  const nota = function (testo, chiave) {
+    const el = document.createElement("abbr");
+    el.className = "nota"; el.textContent = testo; el.dataset.chiave = chiave;
+    // Con la tastiera ci si ferma solo sulla prima volta di ogni sigla.
+    if (!viste.has(chiave)) { viste.add(chiave); el.tabIndex = 0; }
+    return el;
+  };
+  const nodi = [], giro = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  while (giro.nextNode()) if (!giro.currentNode.parentElement.closest(salta)) nodi.push(giro.currentNode);
+  nodi.forEach(function (nodo) {
+    const pezzi = nodo.data.split(cerca);
+    if (pezzi.length > 1) nodo.replaceWith(...pezzi.map((p, i) => i % 2 ? nota(p, p.replace(/\s+/g, " ")) : p));
+  });
+  tippy.delegate(main, {
+    target: "abbr.nota", theme: "bii", delay: [120, 0], maxWidth: 290, appendTo: document.body,
+    content: function (el) {
+      const s = SIGLE[el.dataset.chiave], box = document.createElement("div");
+      if (!s) return ""; // Tippy interroga anche il contenitore
+      [["strong", s.nome], ["span", s.testo], ["small", s.dati]].forEach(function ([tag, t]) {
+        if (t) box.appendChild(Object.assign(document.createElement(tag), { textContent: t }));
+      });
+      return box;
+    }
+  });
+});
+</script>

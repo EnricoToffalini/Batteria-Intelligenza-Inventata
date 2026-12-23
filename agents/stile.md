@@ -29,6 +29,9 @@ cambia, cambiano tutti (`tests/test_site.R` lo controlla):
   chiavi portano l'etichetta «Chiave: solo esaminatore».
 - Le schede dei subtest hanno gli stessi dati nel manuale e nel sito
   (`dati_scheda()` in `manual/_setup.R`). Le figure sono in `manual/_figure.R`.
+- **Il manuale si legge su carta.** Testo a 11,5 punti, tabelle a 10, didascalie e
+  testate intorno a 9; scritte nelle figure non sotto 8,5. La misura si cambia in
+  `manual/manuale.qmd` (`fontsize` e `corpo`, uguali): il resto è in proporzione.
 - Riquadri: fondo crema, filetto verde a sinistra. Niente gradienti, ombre o
   angoli molto arrotondati.
 - Le immagini **raster** si fanno generare a Codex, nella serie delle copertine

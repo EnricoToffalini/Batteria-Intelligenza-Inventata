@@ -6,6 +6,20 @@ psicometricamente rilevanti e devono indicare gli artefatti rigenerati.
 
 ## Unreleased
 
+### Manuale a schermo, caratteri più grandi, nuvolette (2026-12-23, decisione 0010)
+
+- Il manuale si legge anche come pagina del sito (`docs/manuale.html`). PDF e pagina
+  nascono dallo stesso testo, `manual/_manuale.qmd`.
+- PDF del manuale più leggibile in A4: testo da 10 a 11,5 punti, tabelle da 8,5 a 10,
+  tabelle delle norme da circa 7 a 10, scritte più grandi nelle figure. Da 69 a 82 pagine.
+- Nel sito le sigle di subtest, abilità, indici e punteggi hanno una nuvoletta che le
+  spiega (`sito/sigle.csv` per le voci che non sono nella spec).
+- Le schede dei subtest rimandano alle istruzioni e ai criteri nel manuale a schermo.
+- **Il punteggio standard si abbrevia PStd**, non più SS, in manuale, protocollo, sito e
+  Shiny: SS resta solo il subtest Scansione Selettiva. Le colonne dei file in
+  `norms_BII/` non cambiano nome.
+- Nessun cambiamento a item, regole, punteggi o norme.
+
 ### Struttura, sito e identità grafica (2026-12-22, decisione 0009)
 
 - Nuovo sito in `docs/`, generato da `sito/` con `R/build_site.R` e pronto per

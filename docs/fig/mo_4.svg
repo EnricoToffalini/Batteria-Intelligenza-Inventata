@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="36" viewBox="0 0 36 36">
+<rect x="-3.6" y="-3.6" width="43.2" height="43.2" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 1.382812 1.382812 L 18 1.382812 L 18 18 L 1.382812 18 Z M 1.382812 1.382812 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.675" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 18 1.382812 L 18 18 L 1.382812 18 Z M 18 1.382812 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 18 1.382812 L 34.617188 1.382812 L 34.617188 18 L 18 18 Z M 18 1.382812 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.675" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 34.617188 18 L 18 18 L 18 1.382812 Z M 34.617188 18 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 1.382812 18 L 18 18 L 18 34.617188 L 1.382812 34.617188 Z M 1.382812 18 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.675" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 1.382812 18 L 18 18 L 18 34.617188 Z M 1.382812 18 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 18 18 L 34.617188 18 L 34.617188 34.617188 L 18 34.617188 Z M 18 18 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.675" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 18 34.617188 L 18 18 L 34.617188 18 Z M 18 34.617188 "/>
+<path fill="none" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 1.382812 1.382812 L 34.613281 1.382812 L 34.613281 34.613281 L 1.382812 34.613281 Z M 1.382812 1.382812 "/>
+</svg>

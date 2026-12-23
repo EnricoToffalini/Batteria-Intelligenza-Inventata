@@ -44,16 +44,16 @@ model_svg <- function() svg_mm("modello", 164, 78, function() {
   full <- c(Gc = "cristallizzata", Gf = "fluida", Gv = "visuo-spaziale", Gwm = "mem. di lavoro", Gs = "velocità", Glr = "apprendimento")
   for (d in dom) { graphics::segments(82, 10, dx[d], 36, col = BII_GREEN, lwd = 1.4); for (i in names(of)[of == d]) graphics::segments(dx[d], 49, x[i], 60, col = "grey55", lwd = 1) }
   graphics::symbols(82, 10, circles = 8.5, inches = FALSE, add = TRUE, bg = BII_GREEN, fg = NA); label(82, 10, "g", 20, font = 4, col = "white")
-  for (d in dom) { graphics::symbols(dx[d], 36, circles = 6.6, inches = FALSE, add = TRUE, bg = BII_SAND, fg = "white", lwd = 2); label(dx[d], 36, d, 10, font = 2)
-    graphics::rect(dx[d] - 12, 43.6, dx[d] + 12, 48, col = "white", border = NA); label(dx[d], 45.8, full[[d]], 7, col = INK) }
+  for (d in dom) { graphics::symbols(dx[d], 36, circles = 6.6, inches = FALSE, add = TRUE, bg = BII_SAND, fg = "white", lwd = 2); label(dx[d], 36, d, 11, font = 2)
+    graphics::rect(dx[d] - 12, 43.6, dx[d] + 12, 48, col = "white", border = NA); label(dx[d], 45.8, full[[d]], 8.5, col = INK) }
   core <- unlist(spec$battery$quotients$QI_totale$components)
-  for (i in ids2) { graphics::rect(x[i] - 4.6, 60, x[i] + 4.6, 68, col = if (i %in% core) BII_CREAM else "white", border = if (i %in% core) BII_GREEN else "grey60", lwd = if (i %in% core) 1.6 else 1); label(x[i], 64, i, 8.5, font = if (i %in% core) 2 else 1) }
-  label(82, 75, "Bordo verde: subtest core, che formano il QI totale. Bordo grigio: completamento e supplementari.", 7, col = "grey35")
+  for (i in ids2) { graphics::rect(x[i] - 4.6, 60, x[i] + 4.6, 68, col = if (i %in% core) BII_CREAM else "white", border = if (i %in% core) BII_GREEN else "grey60", lwd = if (i %in% core) 1.6 else 1); label(x[i], 64, i, 9.5, font = if (i %in% core) 2 else 1) }
+  label(82, 75, "Bordo verde: subtest core, che formano il QI totale. Bordo grigio: completamento e supplementari.", 8.5, col = "grey35")
 })
 
 # --- grafici -------------------------------------------------------------------
 growth_svg <- function(raw) svg_mm("crescita", 164, 92, page = FALSE, draw = function() {
-  graphics::par(mfrow = c(2, 3), mar = c(2.6, 2.8, 1.8, .6), mgp = c(1.5, .35, 0), tcl = -.2, las = 1, bty = "n", cex.axis = .85, col.axis = "grey35", family = BII_FONT)
+  graphics::par(mfrow = c(2, 3), mar = c(2.6, 2.8, 1.8, .6), mgp = c(1.5, .35, 0), tcl = -.2, las = 1, bty = "n", cex.axis = 1.15, col.axis = "grey35", family = BII_FONT)
   show <- c(SP = "Gc: SP", MR = "Gf: MR", MO = "Gv: MO", SM = "Gwm: SM", CL = "Gs: CL", CR = "Glr: CR")
   for (i in names(show)) {
     p <- 100 * raw[[paste0(i, "_grezzo")]] / spec$subtests[[i]]$scoring$raw_max; age <- raw$age_m %/% 12
@@ -61,24 +61,24 @@ growth_svg <- function(raw) svg_mm("crescita", 164, 92, page = FALSE, draw = fun
     graphics::plot(range(x), c(0, 100), type = "n", xlab = "", ylab = "", axes = FALSE)
     graphics::abline(h = c(0, 50, 100), col = "grey90"); graphics::axis(1, c(6, 11, 16, 21), lwd = 0); graphics::axis(2, c(0, 50, 100), lwd = 0)
     graphics::polygon(c(x, rev(x)), c(q[1, ], rev(q[3, ])), col = "#cfe5e1", border = NA); graphics::lines(x, q[2, ], col = C_G, lwd = 2.2)
-    graphics::title(show[[i]], adj = 0, cex.main = 1.05, col.main = INK, line = .5)
+    graphics::title(show[[i]], adj = 0, cex.main = 1.35, col.main = INK, line = .5)
   }
 })
 share_svg <- function(rel) svg_mm("quota_g", 164, 66, function() {
   d <- rel[rel$tipo == "indice", ]; d$varianza_dominio[is.na(d$varianza_dominio)] <- 0
-  for (k in 1:3) { x <- c(46, 72, 112)[k]; graphics::rect(x, 1.5, x + 3, 4.5, col = c(C_G, C_DOM, C_REST)[k], border = NA); label(x + 4.5, 3, c("fattore g", "solo dominio", "specifico ed errore")[k], 8, adj = c(0, .5)) }
+  for (k in 1:3) { x <- c(46, 72, 112)[k]; graphics::rect(x, 1.5, x + 3, 4.5, col = c(C_G, C_DOM, C_REST)[k], border = NA); label(x + 4.5, 3, c("fattore g", "solo dominio", "specifico ed errore")[k], 9, adj = c(0, .5)) }
   for (i in seq_len(nrow(d))) {
     y <- 5 + i * 7; v <- c(d$varianza_g[i], d$varianza_dominio[i]); v <- c(v, 1 - sum(v)); s <- 46 + 116 * c(0, cumsum(v))
-    label(43, y, sub("_", " ", d$misura[i]), 9, adj = c(1, .5), font = if (grepl("QI", d$misura[i])) 2 else 1)
-    for (k in 1:3) if (v[k] > .005) { graphics::rect(s[k], y - 2.3, s[k + 1], y + 2.3, col = c(C_G, C_DOM, C_REST)[k], border = "white", lwd = 2); if (k < 3 && v[k] > .06) label((s[k] + s[k + 1]) / 2, y, paste0(round(100 * v[k]), "%"), 7.5, col = "white", font = 2) }
+    label(43, y, sub("_", " ", d$misura[i]), 10, adj = c(1, .5), font = if (grepl("QI", d$misura[i])) 2 else 1)
+    for (k in 1:3) if (v[k] > .005) { graphics::rect(s[k], y - 2.3, s[k + 1], y + 2.3, col = c(C_G, C_DOM, C_REST)[k], border = "white", lwd = 2); if (k < 3 && v[k] > .06) label((s[k] + s[k + 1]) / 2, y, paste0(round(100 * v[k]), "%"), 8.5, col = "white", font = 2) }
   }
 })
 profile_svg <- function(r) svg_mm("profilo_esempio", 164, 70, function() {
-  px <- function(v) 62 + (v - 60) * 100 / 80
+  px <- function(v) 61 + (v - 60) * 97 / 80
   graphics::rect(px(85), 2, px(115), 62, col = "#e6f0ee", border = NA)
-  for (v in seq(60, 140, 10)) { graphics::segments(px(v), 2, px(v), 62, col = if (v == 100) "grey45" else "grey88"); label(px(v), 66, v, 8, col = "grey35") }
+  for (v in seq(60, 140, 10)) { graphics::segments(px(v), 2, px(v), 62, col = if (v == 100) "grey45" else "grey88"); label(px(v), 66, v, 9, col = "grey35") }
   for (i in seq_len(nrow(r))) {
-    y <- 6 + (i - 1) * 7.4; q <- grepl("QI", r$indice[i]); label(56, y, sub(" *\\(.*", "", sub("Quoziente di ", "", name_of(r$indice[i]))), 8.5, adj = c(1, .5), font = if (q) 2 else 1)
+    y <- 6 + (i - 1) * 7.4; q <- grepl("QI", r$indice[i]); label(56, y, sub(" *\\(.*", "", sub("Quoziente di ", "", name_of(r$indice[i]))), 9.5, adj = c(1, .5), font = if (q) 2 else 1)
     graphics::segments(px(r$IC95_inf[i]), y, px(r$IC95_sup[i]), y, col = C_G, lwd = 2.4); graphics::points(px(r$SS[i]), y, pch = 21, bg = if (q) C_G else "white", col = C_G, lwd = 2, cex = 1.3)
   }
 })

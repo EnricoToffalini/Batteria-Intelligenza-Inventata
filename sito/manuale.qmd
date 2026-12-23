@@ -1,0 +1,26 @@
+---
+title: "Manuale"
+subtitle: "Versione da consultare a schermo"
+# Il testo sta in manual/_manuale.qmd, lo stesso del PDF: qui c'e solo la cornice.
+format:
+  html:
+    shift-heading-level-by: 1
+    number-sections: true
+    number-depth: 2
+    toc-depth: 3
+    toc-expand: 1
+---
+
+```{r}
+#| include: false
+source("_sito.R")
+```
+
+```{r}
+#| output: asis
+avviso("Da leggere prima di tutto", "La BII è una batteria **inventata per la didattica**. Gli item non sono stati provati su persone e le norme sono **simulate al computer**. Nessun punteggio descrive una persona reale. Non si usa per diagnosi, certificazioni, selezione o consulenza.")
+```
+
+Il contenuto è lo stesso del [manuale in PDF](stampa/manuale.pdf), impaginato per la stampa in A4. Passando sopra una sigla sottolineata, o toccandola, se ne legge il significato.
+
+{{< include ../manual/_manuale.qmd >}}

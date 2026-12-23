@@ -1,0 +1,8 @@
+sigla,nome,spiegazione
+QI,Quoziente intellettivo,"Punteggio complessivo rispetto ai coetanei: media 100, deviazione standard 15."
+PP,Punteggio ponderato,"Il grezzo di un subtest confrontato con la fascia d'età: media 10, deviazione standard 3."
+PStd,Punteggio standard,"Scala di indici e QI: media 100, deviazione standard 15."
+IC,Intervallo di confidenza,"I valori fra cui è plausibile che stia il punteggio vero, qui al 95%."
+CHC,Cattell-Horn-Carroll,"Modello gerarchico: un fattore generale, abilità ampie, abilità specifiche."
+F15-V,Compito riempitivo visivo,"Riempie l'attesa prima del recupero di CR. Non dà punteggio."
+F15-A,Compito riempitivo uditivo,"Riempie l'attesa prima del recupero di DM. Non dà punteggio."

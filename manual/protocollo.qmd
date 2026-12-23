@@ -41,7 +41,7 @@ d <- data.frame(Subtest = paste0(ids, " – ", name_of(ids)), Max = vapply(ids, 
   Rapido = ifelse(ids %in% unlist(spec$battery$quotients$QI_rapido$components), line, ""), Totale = ifelse(ids %in% unlist(spec$battery$quotients$QI_totale$components), line, ""), Indice = vapply(ids, in_index, ""))
 typ_table(d, c("1fr", "auto", "auto", "auto", "auto", "auto", "auto"), c("left", rep("center", 6)), size = 9, header = c("Subtest", "Max", "Grezzo", "PP", "PP per QI rapido", "PP per QI totale", "Indice"), pad = 3.4)
 comp <- c(lapply(spec$battery$indices, function(x) unlist(x$modes$complete)), lapply(spec$battery$quotients, function(x) unlist(x$components)))
-typ_table(data.frame(a = paste0(name_of(names(comp)), " (", vapply(comp, paste, "", collapse = " + "), ")"), b = line, c = line, d = line, e = line), c("1fr", "auto", "auto", "auto", "auto"), c("left", rep("center", 4)), size = 9, header = c("Indice", "Somma PP", "SS", "IC 95%", "Percentile"), pad = 4)
+typ_table(data.frame(a = paste0(name_of(names(comp)), " (", vapply(comp, paste, "", collapse = " + "), ")"), b = line, c = line, d = line, e = line), c("1fr", "auto", "auto", "auto", "auto"), c("left", rep("center", 4)), size = 9, header = c("Indice", "Somma PP", "PStd", "IC 95%", "Percentile"), pad = 4)
 ```
 
 ```{=typst}
